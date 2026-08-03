@@ -47,6 +47,7 @@ const PROJECTS: Project[] = [
     name: 'TaskFlow',
     description:
       'Production-ready SaaS team task manager: role-based access control, analytics dashboard, Kanban workflows.',
+    liveHref: 'https://task.shrotihost.in',
     col1Top: 'taskflow.dashboard — analytics view',
     col1Bottom: 'taskflow.kanban — board view',
     col2: 'taskflow.auth — login / project detail',
