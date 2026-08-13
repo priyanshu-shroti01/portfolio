@@ -4,9 +4,9 @@ export const SITE = {
   role: "Software Engineer",
   title: "Priyanshu Shroti — Software Engineer",
   description:
-    "Portfolio of Priyanshu Shroti, a software engineer building modern web applications, AI-powered systems, automation, and scalable infrastructure.",
-  url: "https://priyanshu-shroti-portfolio.vercel.app",
-  email: "220160203014.priyanshu@gdgu.org",
+    "Priyanshu Shroti is a software engineer building modern web applications, AI-powered systems, automation and digital experiences.",
+  url: "https://priyanshu-shroti.vercel.app",
+  email: "priyanshushroti@gmail.com",
   github: "https://github.com/priyanshu-shroti01",
   linkedin: "",
   /** Set to a public path (e.g. "/resume.pdf") once a resume is added to /public. */

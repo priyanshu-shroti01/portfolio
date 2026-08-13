@@ -58,7 +58,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop links */}
-        <div className="hidden items-center gap-1 rounded-full border border-surface-border bg-white/[0.03] px-2 py-1.5 backdrop-blur-md md:flex">
+        <div className="hidden items-center gap-1 rounded-full border border-surface-border bg-white/[0.03] px-2 py-1.5 backdrop-blur-md lg:flex">
           {NAV_LINKS.map((link) => {
             const isActive = active === link.id;
             return (
@@ -96,9 +96,9 @@ export function Navbar() {
           </a>
           <a
             href="#contact"
-            className="hidden rounded-full bg-accent-gradient px-4 py-2 text-sm font-semibold text-base-900 transition-transform hover:scale-[1.03] md:inline-block"
+            className="hidden rounded-full bg-accent-gradient px-4 py-2 text-sm font-semibold text-base-900 transition-transform hover:scale-[1.03] lg:inline-block"
           >
-            Let&apos;s Connect
+            Start a Project
           </a>
 
           {/* Mobile toggle */}
@@ -107,7 +107,7 @@ export function Navbar() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-surface-border bg-white/[0.03] text-ink md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-surface-border bg-white/[0.03] text-ink lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -123,7 +123,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="border-b border-surface-border bg-base-900/95 backdrop-blur-xl md:hidden"
+            className="border-b border-surface-border bg-base-900/95 backdrop-blur-xl lg:hidden"
           >
             <div className="mx-auto flex max-w-content flex-col gap-1 px-5 py-4">
               {NAV_LINKS.map((link) => (
@@ -146,7 +146,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className="mt-2 rounded-xl bg-accent-gradient px-4 py-3 text-center text-base font-semibold text-base-900"
               >
-                Let&apos;s Connect
+                Start a Project
               </a>
             </div>
           </motion.div>

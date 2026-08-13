@@ -10,11 +10,11 @@ import { fadeUp, staggerContainer } from "@/lib/motion";
 
 export function Projects() {
   return (
-    <section id="projects" className="scroll-mt-24 py-24 sm:py-32">
+    <section id="work" className="scroll-mt-24 py-24 sm:py-32">
       <div className="mx-auto max-w-content px-5 sm:px-8">
         <SectionHeading
-          eyebrow="Projects"
-          title="Selected work."
+          eyebrow="Selected Work"
+          title="Engineering I've shipped."
           description="A focused selection — full-stack products, developer tooling, automation modules, and infrastructure. Source is on GitHub."
         />
 

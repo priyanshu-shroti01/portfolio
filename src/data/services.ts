@@ -1,47 +1,45 @@
 import type { LucideIcon } from "lucide-react";
-import { Layers, Bot, Server, CloudCog, Workflow } from "lucide-react";
+import { Layers, Bot, Server, Workflow, CloudCog } from "lucide-react";
 
-export type Service = {
+export type Capability = {
   title: string;
   description: string;
   icon: LucideIcon;
   points: string[];
 };
 
-export const SERVICES: Service[] = [
+/** "What I build" engineering snapshot — compact positioning cards. */
+export const WHAT_I_BUILD: Capability[] = [
   {
-    title: "Full-Stack Development",
-    description:
-      "Modern, production-ready web applications — from polished interfaces to the APIs and data models behind them.",
+    title: "Web Applications",
+    description: "Modern responsive applications built for real-world use.",
     icon: Layers,
     points: ["React & Next.js", "Typed APIs", "Auth & state"],
   },
   {
-    title: "AI & LLM Systems",
+    title: "AI Systems",
     description:
-      "AI-powered applications, assistants, and LLM workflows — retrieval, tool use, and automation wired into real products.",
+      "LLM-powered tools, assistants, automation and intelligent workflows.",
     icon: Bot,
     points: ["LLM apps", "AI agents", "RAG & tooling"],
   },
   {
-    title: "Backend Engineering",
-    description:
-      "APIs, services, databases, authentication, and integrations built to be reliable, secure, and maintainable.",
+    title: "Backend Systems",
+    description: "APIs, databases, authentication and integrations.",
     icon: Server,
     points: ["REST APIs", "Databases", "Integrations"],
   },
   {
-    title: "Infrastructure & Hosting",
-    description:
-      "Server management, hosting environments, deployment pipelines, and the web infrastructure that keeps systems running.",
-    icon: CloudCog,
-    points: ["Linux & Docker", "cPanel / WHM", "Deployments"],
-  },
-  {
     title: "Automation",
     description:
-      "Developer and business workflow automation using APIs, scripts, and tools such as n8n — replacing repetitive manual work.",
+      "Business and developer workflows connected through APIs and automation.",
     icon: Workflow,
     points: ["n8n workflows", "API glue", "Webhooks"],
+  },
+  {
+    title: "Infrastructure",
+    description: "Linux, hosting, deployment and production environments.",
+    icon: CloudCog,
+    points: ["Linux & Docker", "cPanel / WHM", "Deployments"],
   },
 ];

@@ -42,9 +42,16 @@ export const metadata: Metadata = {
     "Automation",
     "Infrastructure",
     "Portfolio",
+    "Web Developer",
+    "Business Websites",
+    "Website Development",
+    "Landing Pages",
   ],
   authors: [{ name: SITE.name }],
   creator: SITE.name,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -52,11 +59,20 @@ export const metadata: Metadata = {
     title: SITE.title,
     description: SITE.description,
     siteName: SITE.title,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Priyanshu Shroti — Software Engineer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE.title,
     description: SITE.description,
+    images: ["/og.png"],
   },
   robots: {
     index: true,

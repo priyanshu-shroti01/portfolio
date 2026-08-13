@@ -5,11 +5,14 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { Hero } from "@/sections/Hero";
+import { WhatIBuild } from "@/sections/WhatIBuild";
 import { About } from "@/sections/About";
 import { Experience } from "@/sections/Experience";
 import { Skills } from "@/sections/Skills";
-import { Services } from "@/sections/Services";
 import { Projects } from "@/sections/Projects";
+import { BusinessShowcase } from "@/sections/BusinessShowcase";
+import { Offerings } from "@/sections/Offerings";
+import { Process } from "@/sections/Process";
 import { Contact } from "@/sections/Contact";
 
 export default function Home() {
@@ -30,11 +33,14 @@ export default function Home() {
 
       <main>
         <Hero />
+        <WhatIBuild />
         <About />
         <Experience />
         <Skills />
-        <Services />
         <Projects />
+        <BusinessShowcase />
+        <Offerings />
+        <Process />
         <Contact />
       </main>
 
