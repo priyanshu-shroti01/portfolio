@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { HeroSceneMount } from "@/components/hero/HeroSceneMount";
 import { ExternalLink } from "@/components/ui";
 import { ROLE_MAILTO } from "@/data/site";
@@ -62,11 +63,11 @@ export function Hero() {
             label="For employers"
             title="Hiring an engineer?"
             short="I'm looking for a full-time full-stack, backend or applied-AI role."
-            long="I'm looking for a full-time full-stack, backend or applied-AI engineering role. Start with the builds: each one is live or public."
+            long="I'm looking for a full-time full-stack, backend or applied-AI engineering role. Start with the work: every project has its own page, and the case studies show how I debug."
           >
-            <a href="#builds" className="btn-primary">
-              See my builds <ArrowDown aria-hidden className="h-4 w-4" />
-            </a>
+            <Link href="/work" className="btn-primary">
+              See my work <ArrowRight aria-hidden className="h-4 w-4" />
+            </Link>
             <a href={ROLE_MAILTO} className="btn-secondary">
               Email me
             </a>
@@ -77,12 +78,12 @@ export function Hero() {
             short="Websites, web apps, integrations and AI agents for your business."
             long="I take freelance projects: websites and web apps, WHMCS and WordPress modules, payment and WhatsApp integrations, automation and AI agents."
           >
-            <a href="#start" className="btn-primary">
+            <Link href="/clients#start" className="btn-primary">
               Start a project <ArrowRight aria-hidden className="h-4 w-4" />
-            </a>
-            <a href="#clients" className="btn-secondary">
+            </Link>
+            <Link href="/clients" className="btn-secondary">
               What I build
-            </a>
+            </Link>
           </PathCard>
         </div>
 

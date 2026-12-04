@@ -16,6 +16,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: { absolute: "Northstar Roofing — Website Concept" },
+  alternates: { canonical: "/concepts/northstar-roofing" },
   description:
     "Concept marketing website for a fictional Dallas–Fort Worth roofing company. Designed and built by Priyanshu Shroti.",
 };

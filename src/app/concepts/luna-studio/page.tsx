@@ -353,13 +353,13 @@ export default function LunaStudioPage() {
           </p>
           <div className="flex items-center gap-5">
             <Link prefetch={false}
-              href="/#concepts"
+              href="/clients#concepts"
               className={`inline-flex min-h-[44px] items-center underline-offset-4 transition-colors hover:text-white hover:underline ${FOCUS}`}
             >
               Portfolio
             </Link>
             <Link prefetch={false}
-              href="/#contact"
+              href="/clients#start"
               className={`inline-flex min-h-[44px] items-center font-medium text-[#e6a9b4] underline-offset-4 transition-colors hover:text-white hover:underline ${FOCUS}`}
             >
               Start your project
@@ -862,13 +862,13 @@ export default function LunaStudioPage() {
             </p>
             <div className="flex items-center gap-5">
               <Link prefetch={false}
-                href="/#concepts"
+                href="/clients#concepts"
                 className={`inline-flex min-h-[44px] items-center underline-offset-4 transition-colors hover:text-white hover:underline ${FOCUS}`}
               >
                 Portfolio
               </Link>
               <Link prefetch={false}
-                href="/#contact"
+                href="/clients#start"
                 className={`inline-flex min-h-[44px] items-center font-medium text-[#e6a9b4] underline-offset-4 transition-colors hover:text-white hover:underline ${FOCUS}`}
               >
                 Start your project

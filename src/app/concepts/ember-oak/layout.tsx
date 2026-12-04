@@ -16,6 +16,7 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   title: { absolute: "Ember & Oak — Website Concept" },
+  alternates: { canonical: "/concepts/ember-oak" },
   description:
     "Website concept for Ember & Oak, a fictional wood-fired kitchen and bar in Austin, Texas. Designed and built by Priyanshu Shroti.",
 };

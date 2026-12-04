@@ -293,7 +293,7 @@ export default function EmberOakPage() {
           </p>
           <p className="flex items-center gap-1">
             <Link prefetch={false}
-              href="/#concepts"
+              href="/clients#concepts"
               className="inline-flex min-h-[44px] items-center px-2 font-semibold text-[#f5efe6] underline decoration-[#e8763a]/60 underline-offset-4 hover:decoration-[#e8763a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8763a]"
             >
               Portfolio
@@ -302,7 +302,7 @@ export default function EmberOakPage() {
               ·
             </span>
             <Link prefetch={false}
-              href="/#contact"
+              href="/clients#start"
               className="inline-flex min-h-[44px] items-center px-2 font-semibold text-[#f5efe6] underline decoration-[#e8763a]/60 underline-offset-4 hover:decoration-[#e8763a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8763a]"
             >
               Start your project
@@ -783,7 +783,7 @@ export default function EmberOakPage() {
             </p>
             <p className="flex items-center gap-1">
               <Link prefetch={false}
-                href="/#concepts"
+                href="/clients#concepts"
                 className="inline-flex min-h-[44px] items-center px-2 font-semibold text-[#f5efe6] underline decoration-[#e8763a]/60 underline-offset-4 hover:decoration-[#e8763a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8763a]"
               >
                 Portfolio
@@ -792,7 +792,7 @@ export default function EmberOakPage() {
                 ·
               </span>
               <Link prefetch={false}
-                href="/#contact"
+                href="/clients#start"
                 className="inline-flex min-h-[44px] items-center px-2 font-semibold text-[#f5efe6] underline decoration-[#e8763a]/60 underline-offset-4 hover:decoration-[#e8763a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8763a]"
               >
                 Start your project

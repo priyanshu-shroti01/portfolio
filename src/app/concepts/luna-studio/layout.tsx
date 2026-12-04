@@ -17,6 +17,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: { absolute: "Luna Studio — Website Concept" },
+  alternates: { canonical: "/concepts/luna-studio" },
   description:
     "Website concept for Luna Studio, a fictional hair & beauty studio in Miami, Florida. Designed and built by Priyanshu Shroti.",
 };

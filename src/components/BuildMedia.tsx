@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { BuildMedia as Media } from "@/data/builds";
+import type { Media } from "@/data/types";
 
 function Frame({ address, children }: { address?: string; children: React.ReactNode }) {
   return (

@@ -329,13 +329,13 @@ export default function NorthstarRoofingConcept() {
           </p>
           <p className="flex items-center gap-5">
             <Link prefetch={false}
-              href="/#concepts"
+              href="/clients#concepts"
               className={`-my-1.5 inline-flex min-h-[44px] items-center py-1.5 font-medium text-slate-300 underline decoration-slate-600 underline-offset-4 transition hover:text-white ${focusRing}`}
             >
               Portfolio
             </Link>
             <Link prefetch={false}
-              href="/#contact"
+              href="/clients#start"
               className={`-my-1.5 inline-flex min-h-[44px] items-center py-1.5 font-medium text-amber-400 underline decoration-amber-400/40 underline-offset-4 transition hover:text-amber-300 ${focusRing}`}
             >
               Start your project
@@ -898,13 +898,13 @@ export default function NorthstarRoofingConcept() {
             </p>
             <p className="flex items-center gap-5">
               <Link prefetch={false}
-                href="/#concepts"
+                href="/clients#concepts"
                 className={`-my-1.5 inline-flex min-h-[44px] items-center py-1.5 font-medium text-slate-400 underline decoration-slate-600 underline-offset-4 transition hover:text-white ${focusRing}`}
               >
                 Portfolio
               </Link>
               <Link prefetch={false}
-                href="/#contact"
+                href="/clients#start"
                 className={`-my-1.5 inline-flex min-h-[44px] items-center py-1.5 font-medium text-amber-400 underline decoration-amber-400/40 underline-offset-4 transition hover:text-amber-300 ${focusRing}`}
               >
                 Start your project

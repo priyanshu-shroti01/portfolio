@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { SITE } from "@/data/site";
-import { EDUCATION } from "@/data/about";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -33,7 +32,6 @@ export const metadata: Metadata = {
   description: SITE.description,
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "profile",
     locale: "en_US",
@@ -65,41 +63,6 @@ export const viewport: Viewport = {
 // no flash. Without a stored choice the CSS follows the system setting.
 const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: SITE.name,
-  url: SITE.url,
-  email: `mailto:${SITE.email}`,
-  jobTitle: "Full-stack and backend engineer",
-  description: SITE.description,
-  nationality: { "@type": "Country", name: "India" },
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "GD Goenka University",
-    address: { "@type": "PostalAddress", addressLocality: "Gurugram", addressCountry: "IN" },
-  },
-  hasCredential: {
-    "@type": "EducationalOccupationalCredential",
-    credentialCategory: "degree",
-    name: EDUCATION.degree,
-  },
-  award: "Best Presentation Award, Ideathon 2.1 (MSME, Govt. of India, with CIE GD Goenka University)",
-  knowsAbout: [
-    "Full-stack development",
-    "Backend engineering",
-    "Next.js",
-    "TypeScript",
-    "PHP",
-    "Python",
-    "WHMCS",
-    "Payment integrations",
-    "Linux servers",
-    "AI agents",
-  ],
-  sameAs: [SITE.github, SITE.linkedin, "https://shrotihost.in/about/priyanshu-shroti"],
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -112,12 +75,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
       </body>
     </html>
   );

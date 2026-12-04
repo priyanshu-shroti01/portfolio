@@ -1,13 +1,7 @@
 import { Header } from "@/components/Header";
-import { About } from "@/sections/About";
-import { Approach } from "@/sections/Approach";
-import { Builds } from "@/sections/Builds";
-import { Clients } from "@/sections/Clients";
-import { Contact } from "@/sections/Contact";
 import { Footer } from "@/sections/Footer";
-import { Hero } from "@/sections/Hero";
 
-export default function Home() {
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <div id="top">
       <a
@@ -18,12 +12,7 @@ export default function Home() {
       </a>
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Hero />
-        <Builds />
-        <Approach />
-        <Clients />
-        <About />
-        <Contact />
+        {children}
       </main>
       <Footer />
     </div>
