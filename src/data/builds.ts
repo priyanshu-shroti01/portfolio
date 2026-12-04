@@ -38,6 +38,8 @@ export type Build = {
   stack: string[];
   links: BuildLink[];
   media: BuildMedia[];
+  /** Show the privilege-boundary diagram under the media. */
+  privilegeDiagram?: boolean;
 };
 
 export const BUILDS: Build[] = [
@@ -211,14 +213,14 @@ export const BUILDS: Build[] = [
     summary:
       "A cPanel plugin that lets users find and fix wrong file ownership and unsafe permissions in their own account: the usual cause of 403 and 500 errors after a restore or a migration.",
     how: [
-      "The scan runs as the account's own user, walking the home directory iteratively in time-boxed chunks so large accounts never hit PHP's time limit.",
-      "Only one operation needs root. It goes through a single audited helper behind a scoped sudo rule: never a shell, never a client-supplied path, only the account's own uid and gid and the fixed modes 0755 and 0644.",
-      "Symlinks are never followed, and every path is resolved with realpath() inside the account's home.",
-      "Every change is logged to the account and to a separate root-owned audit trail.",
+      "The scan runs as the account's own user, walking the home directory in time-boxed chunks so large accounts never hit PHP's time limit. It knows cPanel's own layout, so public_html in group nobody and mail files in group mail are left alone.",
+      "Fixes that need root go through one small helper behind a sudo rule that allows a single exact command. The job goes in on stdin and the result comes back on stdout, so root never writes a file inside the account's home.",
+      "The helper walks each path one folder at a time and checks every step, changes ownership with lchown() and modes as the account's own user, so swapping a folder for a link in the middle of a repair gets nowhere.",
+      "A container test suite installs the plugin, attacks the root helper and runs a full scan and repair on every push. It has also run end to end on a live cPanel server, which is where the screenshots come from.",
     ],
     judgment: {
-      title: "Root does exactly one thing",
-      body: "No blanket chmod -R. Only the entries the scan flagged are touched, and the privileged part is one small, separately audited helper.",
+      title: "Treat the account as hostile",
+      body: "The account controls every file the root helper touches and can change them mid-run. A review of my first release found two ways to turn that into root. I reproduced both, fixed them, and now those attacks run in CI against every change.",
     },
     stack: ["PHP", "Bash", "Linux", "cPanel"],
     links: [
@@ -227,7 +229,27 @@ export const BUILDS: Build[] = [
         href: "https://github.com/priyanshu-shroti01/cpanel-repair-file-ownership-permissions",
       },
     ],
-    media: [],
+    media: [
+      {
+        kind: "image",
+        src: "/work/cpanel-repair-results.webp",
+        width: 980,
+        height: 740,
+        alt: "The plugin after a scan of a test account: 5 ownership issues, 4 permission issues and 16 healthy files, with the first six entries in the list, such as an uploads folder owned by nobody and an index.php with mode 666, each with a Repair button.",
+        frame: "cPanel · Repair File Ownership & Permissions",
+        caption: "A scan of a test account with typical restore damage (first six of nine issues).",
+      },
+      {
+        kind: "image",
+        src: "/work/cpanel-repair-repaired.webp",
+        width: 980,
+        height: 480,
+        alt: "The same account after Repair All: 0 ownership issues, 0 permission issues, 24 healthy files.",
+        frame: "cPanel · Repair File Ownership & Permissions",
+        caption: "After Repair All, the plugin scans again: nothing left.",
+      },
+    ],
+    privilegeDiagram: true,
   },
 ];
 

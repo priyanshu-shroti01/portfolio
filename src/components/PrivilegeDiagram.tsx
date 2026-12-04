@@ -1,7 +1,7 @@
 /**
- * How the cPanel repair plugin splits privilege, drawn from its README:
- * the UI and scan run as the account user; only chown goes through one
- * root helper behind a scoped sudo rule.
+ * How the cPanel repair plugin splits privilege, drawn from its README and
+ * docs/SECURITY.md: the UI and scan run as the account user; fixes that need
+ * root go through one helper behind a sudo rule for a single exact command.
  */
 export function PrivilegeDiagram() {
   const step = "rounded-md border border-line bg-bg px-3 py-2.5";
@@ -21,7 +21,7 @@ export function PrivilegeDiagram() {
           <li className={`${step} border-dashed`}>
             <span className="text-ink">scoped sudo rule</span>
             <br />
-            one command, argv array, never a shell
+            one exact command, job on stdin, never a shell
           </li>
           <li aria-hidden className="pl-4 text-ink-3">
             ↓
@@ -29,7 +29,7 @@ export function PrivilegeDiagram() {
           <li className={`${step} border-accent`}>
             <span className="text-ink">root helper</span>
             <br />
-            account&apos;s own uid:gid · modes 0755 / 0644 · realpath() checked · no symlinks
+            walks folder by folder · never follows a link · account&apos;s own uid · cPanel groups kept
           </li>
           <li aria-hidden className="pl-4 text-ink-3">
             ↓

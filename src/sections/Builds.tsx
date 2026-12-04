@@ -6,6 +6,15 @@ import { BUILDS, SMALLER_BUILDS, type Build } from "@/data/builds";
 function Media({ build }: { build: Build }) {
   if (build.media.length === 0) return <PrivilegeDiagram />;
   const [first, second] = build.media;
+  if (first.kind === "image" && second?.kind === "image") {
+    return (
+      <div className="grid gap-4">
+        <BuildMedia media={first} sizes="(min-width: 1216px) 680px, (min-width: 1024px) 56vw, 100vw" />
+        <BuildMedia media={second} sizes="(min-width: 1216px) 680px, (min-width: 1024px) 56vw, 100vw" />
+        {build.privilegeDiagram && <PrivilegeDiagram />}
+      </div>
+    );
+  }
   if (first.kind ==="loop" && second) {
     return (
       <div className="grid grid-cols-[minmax(0,0.42fr)_minmax(0,1fr)] items-start gap-3 sm:gap-4">
