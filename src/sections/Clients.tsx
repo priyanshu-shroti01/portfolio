@@ -26,7 +26,7 @@ export function Clients() {
           <a href="#start" className="btn-primary">
             Start a project <ArrowRight aria-hidden className="h-4 w-4" />
           </a>
-          <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("Project enquiry")}`} className="btn-secondary">
+          <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("Project inquiry")}`} className="btn-secondary">
             Email {SITE.email}
           </a>
         </div>
@@ -93,7 +93,7 @@ export function Clients() {
           </ul>
         </div>
 
-        {/* Concept work, clearly labelled */}
+        {/* Concept work, clearly labeled */}
         <div id="concepts" className="mt-16">
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
             <h3 className="font-display text-2xl font-semibold tracking-tight">Concept work</h3>

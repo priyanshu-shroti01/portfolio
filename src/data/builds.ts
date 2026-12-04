@@ -48,14 +48,14 @@ export const BUILDS: Build[] = [
     summary:
       "AI employees in support, sales, marketing, finance and infrastructure work customer tickets, WhatsApp and email with real tools: WHMCS billing, WHM hosting diagnostics, DNS and SSL checks. An AI CEO plans and assigns the work, and reports to me.",
     how: [
-      "Each employee can only call tools from a fixed catalogue. Server actions go through a separate process that accepts a fixed list of commands, never free text.",
+      "Each employee can only call tools from a fixed catalog. Server actions go through a separate process that accepts a fixed list of commands, never free text.",
       "Charges and refunds, bulk messages, deletions and security changes wait for my approval on WhatsApp. The AI CEO decides the rest.",
-      "Big plans go through a court-style review before they run: a prosecutor, a defence, jurors and a judge.",
+      "Big plans go through a court-style review before they run: a prosecutor, a defense, jurors and a judge.",
       "Every step is audited. Deploys are blue/green behind a smoke gate, so a new build takes traffic only after its smoke tests pass.",
     ],
     judgment: {
       title: "Limit what the agent can do, not just what it says",
-      body: "The risk in an AI agent is the action, not the sentence. So the model proposes, a fixed catalogue decides what is possible, and a person signs off on anything that moves money, messages many customers or can't be undone.",
+      body: "The risk in an AI agent is the action, not the sentence. So the model proposes, a fixed catalog decides what is possible, and a person signs off on anything that moves money, messages many customers or can't be undone.",
     },
     stack: ["Next.js", "TypeScript", "React", "Node.js", "SQLite"],
     links: [{ label: "Public team page", href: "https://agents.shrotihost.in/team" }],
@@ -253,7 +253,7 @@ export const PRINCIPLES: { rule: string; detail: string; where: string[] }[] = [
   },
   {
     rule: "Agents get tools, not a shell",
-    detail: "Models choose from a fixed catalogue of validated actions. Nothing an agent writes is ever run as a command.",
+    detail: "Models choose from a fixed catalog of validated actions. Nothing an agent writes is ever run as a command.",
     where: ["AI operations console", "Voice Agent"],
   },
   {

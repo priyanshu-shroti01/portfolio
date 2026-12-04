@@ -38,7 +38,7 @@ function DemoSuccess({
       <div className="flex items-center gap-2.5">
         <CheckCircle2 className="h-6 w-6 shrink-0 text-emerald-600" aria-hidden="true" />
         <p className="text-base font-semibold text-slate-900">
-          {firstName ? `Thanks, ${firstName}!` : "Thanks!"} Request received.
+          {firstName ? `Thanks, ${firstName}.` : "Thanks."} Request received.
         </p>
       </div>
       <p className="text-sm leading-relaxed text-slate-600">

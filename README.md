@@ -4,8 +4,8 @@ The source of **https://priyanshu-shroti.vercel.app**, my portfolio as a full-st
 
 The site has two readers, and each gets a path from the first screen:
 
-- **Employers.** I'm looking for a full-time full-stack, backend or applied-AI engineering role. The site shows six things I designed and built, each with a live page or public code, what it does, how it works and the engineering decision that mattered most: approval gates, fixed tool catalogues, smoke-gated blue/green deploys, signed licenses and on-chain payment checks.
-- **Clients.** I take freelance projects: business websites and web apps, WHMCS and WordPress/WooCommerce modules, payment and WhatsApp integrations, automation and AI agents. The client section covers what I build, how a project runs (scope, build, review, launch, support), the proof, and an enquiry form.
+- **Employers.** I'm looking for a full-time full-stack, backend or applied-AI engineering role. The site shows six things I designed and built, each with a live page or public code, what it does, how it works and the engineering decision that mattered most: approval gates, fixed tool catalogs, smoke-gated blue/green deploys, signed licenses and on-chain payment checks.
+- **Clients.** I take freelance projects: business websites and web apps, WHMCS and WordPress/WooCommerce modules, payment and WhatsApp integrations, automation and AI agents. The client section covers what I build, how a project runs (scope, build, review, launch, support), the proof, and an inquiry form.
 
 ## What's on the page
 
@@ -16,9 +16,9 @@ The site has two readers, and each gets a path from the first screen:
 | Approach | The rules that repeat across the builds, and where each one runs |
 | For clients | Services, how a project runs, proof, and concept work |
 | About | Background, education, recognition, certifications, tools |
-| Contact | Email for roles; an enquiry form for projects |
+| Contact | Email for roles; an inquiry form for projects |
 
-The concept websites under `/concepts/*` are for **fictional businesses**. They sit below the real builds, are labelled as concepts on the home page and on every concept page, and their forms send nothing.
+The concept websites under `/concepts/*` are for **fictional businesses**. They sit below the real builds, are labeled as concepts on the home page and on every concept page, and their forms send nothing.
 
 Every fact on the site comes from a public README or a public page linked next to it. There are no client counts, revenue figures, testimonials or ratings.
 
@@ -48,7 +48,7 @@ Node.js 20.9 or newer.
 src/
   app/          layout, home page, Open Graph image, sitemap, robots, concept sites
   sections/     home page sections: Hero, Builds, Approach, Clients, About, Contact, Footer
-  components/   header, theme toggle, enquiry form, build media, hero scene
+  components/   header, theme toggle, inquiry form, build media, hero scene
   data/         all copy as typed data: builds, client services, background, concepts
 public/
   work/         screenshots and the Video Studio clip used in the build write-ups

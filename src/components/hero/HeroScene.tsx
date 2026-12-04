@@ -6,7 +6,7 @@ import * as THREE from "three";
 
 /*
   The hero scene: a slow wireframe icosahedron inside three tilted rings,
-  with small nodes travelling along them. Restyled to the site's palette:
+  with small nodes traveling along them. Restyled to the site's palette:
   line color follows the theme, nodes use the one teal accent.
 */
 

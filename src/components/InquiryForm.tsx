@@ -31,11 +31,11 @@ function compose(f: Fields) {
 }
 
 /**
- * Enquiry form without a backend: it checks the fields, then opens the
+ * Inquiry form without a backend: it checks the fields, then opens the
  * visitor's email app with the message filled in. A copy button covers
  * visitors with no email app set up.
  */
-export function EnquiryForm() {
+export function InquiryForm() {
   const uid = useId();
   const [fields, setFields] = useState<Fields>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
@@ -59,7 +59,7 @@ export function EnquiryForm() {
     return !first;
   };
 
-  const subject = () => `Project enquiry: ${fields.type}`;
+  const subject = () => `Project inquiry: ${fields.type}`;
 
   const submit = (e: FormEvent) => {
     e.preventDefault();

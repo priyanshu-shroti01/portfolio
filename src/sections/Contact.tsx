@@ -1,6 +1,6 @@
 import { Mail } from "lucide-react";
 import { CopyEmail } from "@/components/CopyEmail";
-import { EnquiryForm } from "@/components/EnquiryForm";
+import { InquiryForm } from "@/components/InquiryForm";
 import { ExternalLink, GitHubIcon, LinkedInIcon, SectionHead } from "@/components/ui";
 import { ROLE_MAILTO, SITE } from "@/data/site";
 
@@ -55,7 +55,7 @@ export function Contact() {
               Tell me what you need. I&apos;ll reply by email, and we&apos;ll scope it together before anything is
               agreed.
             </p>
-            <EnquiryForm />
+            <InquiryForm />
           </div>
         </div>
       </div>

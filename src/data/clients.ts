@@ -1,7 +1,7 @@
 export const SERVICES: { title: string; body: string; proof: string }[] = [
   {
     title: "Business websites and web apps",
-    body: "Marketing sites, booking and enquiry flows, dashboards and internal tools. Fast on phones, accessible, and set up properly for search.",
+    body: "Marketing sites, booking and inquiry flows, dashboards and internal tools. Fast on phones, accessible, and set up properly for search.",
     proof: "Shroti Host's website, and the concept sites below",
   },
   {
