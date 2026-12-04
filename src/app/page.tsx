@@ -1,50 +1,31 @@
-import { Aurora } from "@/components/background/Aurora";
-import { StarField } from "@/components/background/StarField";
-import { IntroLoader } from "@/components/layout/IntroLoader";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { ScrollProgress } from "@/components/layout/ScrollProgress";
-import { Hero } from "@/sections/Hero";
-import { WhatIBuild } from "@/sections/WhatIBuild";
+import { Header } from "@/components/Header";
 import { About } from "@/sections/About";
-import { Experience } from "@/sections/Experience";
-import { Skills } from "@/sections/Skills";
-import { Projects } from "@/sections/Projects";
-import { BusinessShowcase } from "@/sections/BusinessShowcase";
-import { Offerings } from "@/sections/Offerings";
-import { Process } from "@/sections/Process";
+import { Approach } from "@/sections/Approach";
+import { Builds } from "@/sections/Builds";
+import { Clients } from "@/sections/Clients";
 import { Contact } from "@/sections/Contact";
+import { Footer } from "@/sections/Footer";
+import { Hero } from "@/sections/Hero";
 
 export default function Home() {
   return (
-    <>
-      <IntroLoader />
-      <Aurora />
-      <StarField />
-      <ScrollProgress />
-      <Navbar />
-
+    <div id="top">
       <a
-        href="#home"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-accent-gradient focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-base-900"
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-on-accent"
       >
         Skip to content
       </a>
-
-      <main>
+      <Header />
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <WhatIBuild />
+        <Builds />
+        <Approach />
+        <Clients />
         <About />
-        <Experience />
-        <Skills />
-        <Projects />
-        <BusinessShowcase />
-        <Offerings />
-        <Process />
         <Contact />
       </main>
-
       <Footer />
-    </>
+    </div>
   );
 }

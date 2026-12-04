@@ -2,26 +2,93 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Theme tokens (RGB channels). Light is the default; dark applies when the
+  visitor's system asks for it, unless they picked a theme with the toggle.
+  One accent only: teal #00C7B7 for fills, a darker teal for text on light.
+*/
 @layer base {
   :root {
+    color-scheme: light;
+    --bg: 244 243 238;
+    --raised: 250 249 246;
+    --surface: 255 255 255;
+    --line: 220 218 209;
+    --line-strong: 190 187 176;
+    --ink: 17 20 19;
+    --ink-2: 66 74 71;
+    --ink-3: 88 97 94;
+    --accent: 0 199 183;
+    --accent-ink: 0 112 104;
+    --on-accent: 3 36 33;
+    --danger: 185 28 28;
+    --scene-line: 17 20 19;
+    --scene-glow: 0 140 129;
+  }
+
+  :root[data-theme="dark"] {
     color-scheme: dark;
+    --bg: 11 13 13;
+    --raised: 16 19 19;
+    --surface: 21 25 24;
+    --line: 38 44 43;
+    --line-strong: 58 67 65;
+    --ink: 236 239 236;
+    --ink-2: 168 177 174;
+    --ink-3: 138 148 145;
+    --accent: 0 199 183;
+    --accent-ink: 0 199 183;
+    --on-accent: 3 36 33;
+    --danger: 248 113 113;
+    --scene-line: 236 239 236;
+    --scene-glow: 0 199 183;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: 11 13 13;
+      --raised: 16 19 19;
+      --surface: 21 25 24;
+      --line: 38 44 43;
+      --line-strong: 58 67 65;
+      --ink: 236 239 236;
+      --ink-2: 168 177 174;
+      --ink-3: 138 148 145;
+      --accent: 0 199 183;
+      --accent-ink: 0 199 183;
+      --on-accent: 3 36 33;
+      --danger: 248 113 113;
+      --scene-line: 236 239 236;
+      --scene-glow: 0 199 183;
+    }
   }
 
   * {
-    @apply border-surface-border;
+    @apply border-line;
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-base text-ink font-sans antialiased;
+    @apply bg-bg font-sans text-ink antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* Respect reduced-motion at the platform level too. */
+  ::selection {
+    background: rgb(var(--accent) / 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent-ink));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -34,37 +101,34 @@
       transition-duration: 0.001ms !important;
     }
   }
-
-  ::selection {
-    background: rgba(124, 92, 255, 0.35);
-    color: #fff;
-  }
-
-  /* Focus visibility */
-  :focus-visible {
-    outline: 2px solid rgba(124, 92, 255, 0.8);
-    outline-offset: 2px;
-  }
-
-  /* Custom scrollbar (desktop) */
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #05060f;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: rgba(124, 92, 255, 0.3);
-    border-radius: 999px;
-    border: 2px solid #05060f;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(124, 92, 255, 0.5);
-  }
 }
 
-@layer utilities {
-  .text-gradient {
-    @apply bg-accent-gradient bg-clip-text text-transparent;
+@layer components {
+  .page-x {
+    @apply mx-auto w-full max-w-page px-4 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.14em] text-ink-2;
+  }
+
+  .link {
+    @apply text-ink underline decoration-line-strong decoration-1 underline-offset-4 transition-colors hover:decoration-accent-ink;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 text-sm font-medium transition-colors;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-on-accent hover:bg-accent/85;
+  }
+
+  .btn-secondary {
+    @apply btn border border-line-strong bg-surface text-ink hover:border-ink-2;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded border border-line px-2 py-0.5 font-mono text-[0.72rem] text-ink-2;
   }
 }

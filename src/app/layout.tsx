@@ -1,106 +1,123 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { SITE } from "@/data/site";
-import { Providers } from "@/components/layout/Providers";
+import { EDUCATION } from "@/data/about";
 import "./globals.css";
 
-const inter = Inter({
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-display",
+  display: "swap",
+  weight: ["600", "700"],
+});
+
+const body = Geist({
+  subsets: ["latin"],
+  variable: "--font-body",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const mono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-mono",
   display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: SITE.title,
-    template: `%s — ${SITE.name}`,
+    template: `%s · ${SITE.name}`,
   },
   description: SITE.description,
-  keywords: [
-    "Priyanshu Shroti",
-    "Software Engineer",
-    "Full Stack Developer",
-    "AI Engineer",
-    "LLM",
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Node.js",
-    "Automation",
-    "Infrastructure",
-    "Portfolio",
-    "Web Developer",
-    "Business Websites",
-    "Website Development",
-    "Landing Pages",
-  ],
-  authors: [{ name: SITE.name }],
+  authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
   openGraph: {
-    type: "website",
+    type: "profile",
     locale: "en_US",
     url: SITE.url,
+    siteName: SITE.name,
     title: SITE.title,
     description: SITE.description,
-    siteName: SITE.title,
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Priyanshu Shroti — Software Engineer",
-      },
-    ],
+    firstName: "Priyanshu",
+    lastName: "Shroti",
   },
   twitter: {
     card: "summary_large_image",
     title: SITE.title,
     description: SITE.description,
-    images: ["/og.png"],
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  icons: {
-    icon: "/favicon.svg",
-  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05060f",
   width: "device-width",
   initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f3ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0d0d" },
+  ],
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+// Applies a theme the visitor picked earlier before first paint, so there is
+// no flash. Without a stored choice the CSS follows the system setting.
+const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  url: SITE.url,
+  email: `mailto:${SITE.email}`,
+  jobTitle: "Full-stack and backend engineer",
+  description: SITE.description,
+  nationality: { "@type": "Country", name: "India" },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "GD Goenka University",
+    address: { "@type": "PostalAddress", addressLocality: "Gurugram", addressCountry: "IN" },
+  },
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    credentialCategory: "degree",
+    name: EDUCATION.degree,
+  },
+  award: "Best Presentation Award, Ideathon 2.1 (MSME, Govt. of India, with CIE GD Goenka University)",
+  knowsAbout: [
+    "Full-stack development",
+    "Backend engineering",
+    "Next.js",
+    "TypeScript",
+    "PHP",
+    "Python",
+    "WHMCS",
+    "Payment integrations",
+    "Linux servers",
+    "AI agents",
+  ],
+  sameAs: [SITE.github, SITE.linkedin, "https://shrotihost.in/about/priyanshu-shroti"],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
-        <Providers>{children}</Providers>
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
       </body>
     </html>
   );

@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { Flame, MapPin, Phone, Mail, Clock } from "lucide-react";
-import { Grain, FirelightPanel, MapPanel } from "./art";
-import ReserveForm from "./ReserveForm";
+import Link from"next/link";
+import { motion } from"framer-motion";
+import { Flame, MapPin, Phone, Mail, Clock } from"lucide-react";
+import { Grain, FirelightPanel, MapPanel } from"./art";
+import ReserveForm from"./ReserveForm";
 
 /* ---------------------------------- data ---------------------------------- */
 
@@ -21,117 +21,117 @@ interface MenuGroup {
 
 const MENU: MenuGroup[] = [
   {
-    title: "Starters",
+    title:"Starters",
     items: [
       {
-        name: "Embered Gulf Oysters",
-        desc: "Smoked chile butter, charred lemon, toasted sourdough crumb",
-        price: "19",
+        name:"Embered Gulf Oysters",
+        desc:"Smoked chile butter, charred lemon, toasted sourdough crumb",
+        price:"19",
       },
       {
-        name: "Burrata & Charred Peach",
-        desc: "Fredericksburg peaches, hot honey, basil, grilled levain",
-        price: "16",
+        name:"Burrata & Charred Peach",
+        desc:"Fredericksburg peaches, hot honey, basil, grilled levain",
+        price:"16",
       },
       {
-        name: "Crispy Brisket Croquettes",
-        desc: "Pimento aioli, bread-and-butter jalapeños",
-        price: "14",
+        name:"Crispy Brisket Croquettes",
+        desc:"Pimento aioli, bread-and-butter jalapeños",
+        price:"14",
       },
       {
-        name: "Coal-Roasted Beets",
-        desc: "Whipped goat cheese, pecan dukkah, aged sherry",
-        price: "13",
+        name:"Coal-Roasted Beets",
+        desc:"Whipped goat cheese, pecan dukkah, aged sherry",
+        price:"13",
       },
       {
-        name: "Hill Country Quail",
-        desc: "Chile-agave glaze, buttermilk ranch, pickled shallot",
-        price: "17",
+        name:"Hill Country Quail",
+        desc:"Chile-agave glaze, buttermilk ranch, pickled shallot",
+        price:"17",
       },
     ],
   },
   {
-    title: "Wood-Fired Mains",
+    title:"Wood-Fired Mains",
     items: [
       {
-        name: "44 Farms Ribeye",
-        desc: "16 oz over post oak, smoked bone-marrow butter, grilled onion",
-        price: "58",
+        name:"44 Farms Ribeye",
+        desc:"16 oz over post oak, smoked bone-marrow butter, grilled onion",
+        price:"58",
       },
       {
-        name: "Whole Gulf Redfish",
-        desc: "On the half shell, salsa verde, blistered lemon",
-        price: "39",
+        name:"Whole Gulf Redfish",
+        desc:"On the half shell, salsa verde, blistered lemon",
+        price:"39",
       },
       {
-        name: "Oak-Smoked Half Chicken",
-        desc: "Chile-honey glaze, charred spring onion, pan drippings",
-        price: "29",
+        name:"Oak-Smoked Half Chicken",
+        desc:"Chile-honey glaze, charred spring onion, pan drippings",
+        price:"29",
       },
       {
-        name: "Duck-Fat Gnocchi",
-        desc: "Fire-roasted hen-of-the-woods, crispy sage, aged parmesan",
-        price: "27",
+        name:"Duck-Fat Gnocchi",
+        desc:"Fire-roasted hen-of-the-woods, crispy sage, aged parmesan",
+        price:"27",
       },
       {
-        name: "The Ember Burger",
-        desc: "Smashed double, aged cheddar, charred onion jam, tallow fries",
-        price: "22",
+        name:"The Ember Burger",
+        desc:"Smashed double, aged cheddar, charred onion jam, tallow fries",
+        price:"22",
       },
     ],
   },
   {
-    title: "Dessert",
+    title:"Dessert",
     items: [
       {
-        name: "Campfire Chocolate Tart",
-        desc: "Burnt marshmallow, smoked salt, graham crust",
-        price: "12",
+        name:"Campfire Chocolate Tart",
+        desc:"Burnt marshmallow, smoked salt, graham crust",
+        price:"12",
       },
       {
-        name: "Wood-Roasted Peach Cobbler",
-        desc: "Pecan streusel, vanilla-bean ice cream",
-        price: "12",
+        name:"Wood-Roasted Peach Cobbler",
+        desc:"Pecan streusel, vanilla-bean ice cream",
+        price:"12",
       },
       {
-        name: "Buttermilk Pie",
-        desc: "Brûléed top, macerated berries, chantilly",
-        price: "11",
+        name:"Buttermilk Pie",
+        desc:"Brûléed top, macerated berries, chantilly",
+        price:"11",
       },
       {
-        name: "Cast-Iron Cookie",
-        desc: "Brown butter, dark chocolate, flaky salt, warm from the hearth",
-        price: "10",
+        name:"Cast-Iron Cookie",
+        desc:"Brown butter, dark chocolate, flaky salt, warm from the hearth",
+        price:"10",
       },
     ],
   },
   {
-    title: "Bar",
+    title:"Bar",
     items: [
       {
-        name: "Oak & Ember Old Fashioned",
-        desc: "Texas rye, pecan bitters, smoked demerara",
-        price: "16",
+        name:"Oak & Ember Old Fashioned",
+        desc:"Texas rye, pecan bitters, smoked demerara",
+        price:"16",
       },
       {
-        name: "Smoke Show",
-        desc: "Mezcal, charred pineapple, lime, chile-salt rim",
-        price: "15",
+        name:"Smoke Show",
+        desc:"Mezcal, charred pineapple, lime, chile-salt rim",
+        price:"15",
       },
       {
-        name: "Cedar Row Paloma",
-        desc: "Reposado, ruby grapefruit, burnt rosemary",
-        price: "14",
+        name:"Cedar Row Paloma",
+        desc:"Reposado, ruby grapefruit, burnt rosemary",
+        price:"14",
       },
       {
-        name: "Hill Country Spritz",
-        desc: "Texas dry gin, elderflower, cava, garden herbs",
-        price: "13",
+        name:"Hill Country Spritz",
+        desc:"Texas dry gin, elderflower, cava, garden herbs",
+        price:"13",
       },
       {
-        name: "Frozen Watermelon Rita",
-        desc: "On tap all summer — ask about the float",
-        price: "12",
+        name:"Frozen Watermelon Rita",
+        desc:"On tap all summer — ask about the float",
+        price:"12",
       },
     ],
   },
@@ -145,68 +145,68 @@ interface GalleryTile {
 
 const GALLERY: GalleryTile[] = [
   {
-    caption: "The hearth at dusk",
-    span: "col-span-2 row-span-2",
+    caption:"The hearth at dusk",
+    span:"col-span-2 row-span-2",
     style: {
       background:
-        "radial-gradient(75% 60% at 50% 100%, rgba(255,158,74,0.55) 0%, rgba(200,90,35,0.28) 40%, rgba(18,12,9,0) 78%), radial-gradient(30% 20% at 50% 104%, rgba(255,220,160,0.6), rgba(18,12,9,0) 100%), linear-gradient(180deg, #0d0806 0%, #1a100a 100%)",
+       "radial-gradient(75% 60% at 50% 100%, rgba(255,158,74,0.55) 0%, rgba(200,90,35,0.28) 40%, rgba(18,12,9,0) 78%), radial-gradient(30% 20% at 50% 104%, rgba(255,220,160,0.6), rgba(18,12,9,0) 100%), linear-gradient(180deg, #0d0806 0%, #1a100a 100%)",
     },
   },
   {
-    caption: "Post oak, split daily",
-    span: "",
+    caption:"Post oak, split daily",
+    span:"",
     style: {
       background:
-        "repeating-linear-gradient(90deg, #2a1a0e 0px, #2a1a0e 7px, #1d1109 7px, #1d1109 13px, #33200f 13px, #33200f 18px), linear-gradient(180deg, #201308, #150c06)",
-      backgroundBlendMode: "overlay, normal",
+       "repeating-linear-gradient(90deg, #2a1a0e 0px, #2a1a0e 7px, #1d1109 7px, #1d1109 13px, #33200f 13px, #33200f 18px), linear-gradient(180deg, #201308, #150c06)",
+      backgroundBlendMode:"overlay, normal",
     },
   },
   {
-    caption: "Chef's counter",
-    span: "",
+    caption:"Chef's counter",
+    span:"",
     style: {
       background:
-        "conic-gradient(from 210deg at 60% 40%, #1a110b, #3a2413, #24150c, #1a110b), radial-gradient(40% 40% at 70% 30%, rgba(242,163,92,0.25), transparent)",
+       "conic-gradient(from 210deg at 60% 40%, #1a110b, #3a2413, #24150c, #1a110b), radial-gradient(40% 40% at 70% 30%, rgba(242,163,92,0.25), transparent)",
     },
   },
   {
-    caption: "Cast iron & coals",
-    span: "",
+    caption:"Cast iron & coals",
+    span:"",
     style: {
       background:
-        "radial-gradient(circle at 22% 78%, rgba(255,150,60,0.5) 0 3px, transparent 4px), radial-gradient(circle at 62% 62%, rgba(255,170,80,0.4) 0 2px, transparent 3px), radial-gradient(circle at 82% 84%, rgba(255,140,50,0.45) 0 3px, transparent 4px), radial-gradient(circle at 42% 88%, rgba(255,190,110,0.35) 0 2px, transparent 3px), radial-gradient(70% 55% at 50% 100%, rgba(190,85,30,0.3), transparent 75%), linear-gradient(180deg, #100a07, #170e08)",
+       "radial-gradient(circle at 22% 78%, rgba(255,150,60,0.5) 0 3px, transparent 4px), radial-gradient(circle at 62% 62%, rgba(255,170,80,0.4) 0 2px, transparent 3px), radial-gradient(circle at 82% 84%, rgba(255,140,50,0.45) 0 3px, transparent 4px), radial-gradient(circle at 42% 88%, rgba(255,190,110,0.35) 0 2px, transparent 3px), radial-gradient(70% 55% at 50% 100%, rgba(190,85,30,0.3), transparent 75%), linear-gradient(180deg, #100a07, #170e08)",
     },
   },
   {
-    caption: "The wine wall",
-    span: "",
+    caption:"The wine wall",
+    span:"",
     style: {
       background:
-        "radial-gradient(36% 30% at 50% 16%, rgba(242,163,92,0.2), transparent 100%), repeating-linear-gradient(90deg, #211510 0px, #211510 9px, #140d08 9px, #140d08 18px)",
+       "radial-gradient(36% 30% at 50% 16%, rgba(242,163,92,0.2), transparent 100%), repeating-linear-gradient(90deg, #211510 0px, #211510 9px, #140d08 9px, #140d08 18px)",
     },
   },
   {
-    caption: "The back patio",
-    span: "col-span-2",
+    caption:"The back patio",
+    span:"col-span-2",
     style: {
       background:
-        "radial-gradient(circle at 18% 30%, rgba(255,214,140,0.3) 0 2px, transparent 3px), radial-gradient(circle at 48% 22%, rgba(255,214,140,0.24) 0 2px, transparent 3px), radial-gradient(circle at 78% 34%, rgba(255,214,140,0.3) 0 2px, transparent 3px), linear-gradient(180deg, #241428 0%, #3a1e22 45%, #59301c 78%, #7a4522 100%)",
+       "radial-gradient(circle at 18% 30%, rgba(255,214,140,0.3) 0 2px, transparent 3px), radial-gradient(circle at 48% 22%, rgba(255,214,140,0.24) 0 2px, transparent 3px), radial-gradient(circle at 78% 34%, rgba(255,214,140,0.3) 0 2px, transparent 3px), linear-gradient(180deg, #241428 0%, #3a1e22 45%, #59301c 78%, #7a4522 100%)",
     },
   },
   {
-    caption: "Saturday service",
-    span: "",
+    caption:"Saturday service",
+    span:"",
     style: {
       background:
-        "radial-gradient(24% 30% at 28% 62%, rgba(255,190,110,0.4), transparent 100%), radial-gradient(20% 26% at 66% 44%, rgba(255,160,80,0.32), transparent 100%), radial-gradient(18% 22% at 82% 72%, rgba(255,210,150,0.25), transparent 100%), linear-gradient(180deg, #170f0a, #221309)",
+       "radial-gradient(24% 30% at 28% 62%, rgba(255,190,110,0.4), transparent 100%), radial-gradient(20% 26% at 66% 44%, rgba(255,160,80,0.32), transparent 100%), radial-gradient(18% 22% at 82% 72%, rgba(255,210,150,0.25), transparent 100%), linear-gradient(180deg, #170f0a, #221309)",
     },
   },
   {
-    caption: "Mezcal & smoke",
-    span: "",
+    caption:"Mezcal & smoke",
+    span:"",
     style: {
       background:
-        "linear-gradient(115deg, rgba(245,239,230,0.08) 0%, transparent 30%), radial-gradient(60% 80% at 50% 110%, rgba(214,120,50,0.4), transparent 80%), linear-gradient(180deg, #1b120c, #2c1a0e)",
+       "linear-gradient(115deg, rgba(245,239,230,0.08) 0%, transparent 30%), radial-gradient(60% 80% at 50% 110%, rgba(214,120,50,0.4), transparent 80%), linear-gradient(180deg, #1b120c, #2c1a0e)",
     },
   },
 ];
@@ -218,22 +218,22 @@ interface HoursRow {
 }
 
 const HOURS: HoursRow[] = [
-  { day: "Monday", hours: "Closed — the fire rests", closed: true },
-  { day: "Tuesday – Thursday", hours: "5:00 pm – 10:00 pm" },
-  { day: "Friday", hours: "5:00 pm – 11:00 pm" },
-  { day: "Saturday", hours: "11:00 am – 11:00 pm" },
-  { day: "Sunday", hours: "11:00 am – 9:00 pm" },
+  { day:"Monday", hours:"Closed — the fire rests", closed: true },
+  { day:"Tuesday – Thursday", hours:"5:00 pm – 10:00 pm" },
+  { day:"Friday", hours:"5:00 pm – 11:00 pm" },
+  { day:"Saturday", hours:"11:00 am – 11:00 pm" },
+  { day:"Sunday", hours:"11:00 am – 9:00 pm" },
 ];
 
 /* ------------------------------ small pieces ------------------------------ */
 
-const serif = "[font-family:var(--font-fraunces),Georgia,serif]";
+const serif ="[font-family:var(--font-fraunces),Georgia,serif]";
 
 const easeOut: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 function Reveal({
   children,
-  className = "",
+  className ="",
   delay = 0,
 }: {
   children: React.ReactNode;
@@ -245,7 +245,7 @@ function Reveal({
       className={className}
       initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-70px" }}
+      viewport={{ once: true, margin:"-70px" }}
       transition={{ duration: 0.8, ease: easeOut, delay }}
     >
       {children}
@@ -255,15 +255,15 @@ function Reveal({
 
 function Eyebrow({
   children,
-  tone = "ember",
+  tone ="ember",
 }: {
   children: React.ReactNode;
-  tone?: "ember" | "copper";
+  tone?:"ember" |"copper";
 }) {
   return (
     <p
       className={`text-[11px] font-bold uppercase tracking-[0.3em] ${
-        tone === "ember" ? "text-[#f2a35c]" : "text-[#9c3f12]"
+        tone ==="ember" ?"text-[#f2a35c]" :"text-[#9c3f12]"
       }`}
     >
       {children}
@@ -271,7 +271,7 @@ function Eyebrow({
   );
 }
 
-function Wordmark({ className = "" }: { className?: string }) {
+function Wordmark({ className ="" }: { className?: string }) {
   return (
     <span className={`${serif} ${className}`}>
       Ember <span className="italic text-[#e8763a]">&amp;</span> Oak
@@ -292,8 +292,8 @@ export default function EmberOakPage() {
             Priyanshu Shroti
           </p>
           <p className="flex items-center gap-1">
-            <Link
-              href="/#websites"
+            <Link prefetch={false}
+              href="/#concepts"
               className="inline-flex min-h-[44px] items-center px-2 font-semibold text-[#f5efe6] underline decoration-[#e8763a]/60 underline-offset-4 hover:decoration-[#e8763a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8763a]"
             >
               Portfolio
@@ -301,7 +301,7 @@ export default function EmberOakPage() {
             <span aria-hidden="true" className="text-[#f5efe6]/30">
               ·
             </span>
-            <Link
+            <Link prefetch={false}
               href="/#contact"
               className="inline-flex min-h-[44px] items-center px-2 font-semibold text-[#f5efe6] underline decoration-[#e8763a]/60 underline-offset-4 hover:decoration-[#e8763a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8763a]"
             >
@@ -323,10 +323,10 @@ export default function EmberOakPage() {
           </a>
           <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
             {[
-              ["Menu", "#menu"],
-              ["Story", "#story"],
-              ["Gallery", "#gallery"],
-              ["Visit", "#visit"],
+              ["Menu","#menu"],
+              ["Story","#story"],
+              ["Gallery","#gallery"],
+              ["Visit","#visit"],
             ].map(([label, href]) => (
               <a
                 key={href}
@@ -357,23 +357,23 @@ export default function EmberOakPage() {
               className="absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(80% 60% at 50% 108%, rgba(214,101,42,0.34) 0%, rgba(120,52,22,0.16) 45%, rgba(23,18,16,0) 78%)",
+                 "radial-gradient(80% 60% at 50% 108%, rgba(214,101,42,0.34) 0%, rgba(120,52,22,0.16) 45%, rgba(23,18,16,0) 78%)",
               }}
             />
             <motion.div
               className="absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(36% 26% at 50% 112%, rgba(255,178,96,0.4) 0%, rgba(240,130,55,0.14) 55%, rgba(23,18,16,0) 100%)",
+                 "radial-gradient(36% 26% at 50% 112%, rgba(255,178,96,0.4) 0%, rgba(240,130,55,0.14) 55%, rgba(23,18,16,0) 100%)",
               }}
               animate={{ opacity: [0.7, 1, 0.7] }}
-              transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+              transition={{ duration: 9, repeat: Infinity, ease:"easeInOut" }}
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(90% 55% at 50% -20%, rgba(5,3,2,0.75), rgba(23,18,16,0) 70%)",
+                 "radial-gradient(90% 55% at 50% -20%, rgba(5,3,2,0.75), rgba(23,18,16,0) 70%)",
               }}
             />
             <Grain opacity={0.05} />
@@ -394,7 +394,7 @@ export default function EmberOakPage() {
               transition={{ duration: 0.8, ease: easeOut, delay: 0.1 }}
               className={`${serif} mx-auto mt-6 max-w-3xl text-balance text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl md:text-6xl`}
             >
-              Cooking with fire, in rhythm with the{" "}
+              Cooking with fire, in rhythm with the{""}
               <span className="italic text-[#f2a35c]">Texas seasons</span>.
             </motion.h1>
             <motion.p
@@ -677,7 +677,7 @@ export default function EmberOakPage() {
                         className={`py-3 text-right ${
                           row.closed
                             ? `${serif} italic text-[#a89a88]`
-                            : "text-[#cfc4b4]"
+                            :"text-[#cfc4b4]"
                         }`}
                       >
                         {row.hours}
@@ -708,7 +708,7 @@ export default function EmberOakPage() {
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(60% 45% at 85% 110%, rgba(214,101,42,0.18) 0%, rgba(23,18,16,0) 70%)",
+               "radial-gradient(60% 45% at 85% 110%, rgba(214,101,42,0.18) 0%, rgba(23,18,16,0) 70%)",
             }}
           />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 md:grid-cols-2 md:py-28">
@@ -727,7 +727,7 @@ export default function EmberOakPage() {
               </p>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-[#a89a88]">
                 Parties of seven or more, private dinners, and full buyouts:
-                write to{" "}
+                write to{""}
                 <a
                   href="mailto:events@emberandoak.example"
                   className="underline decoration-[#e8763a]/50 underline-offset-4 hover:text-[#f5efe6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8763a]"
@@ -782,8 +782,8 @@ export default function EmberOakPage() {
               customers, or reservations are represented.
             </p>
             <p className="flex items-center gap-1">
-              <Link
-                href="/#websites"
+              <Link prefetch={false}
+                href="/#concepts"
                 className="inline-flex min-h-[44px] items-center px-2 font-semibold text-[#f5efe6] underline decoration-[#e8763a]/60 underline-offset-4 hover:decoration-[#e8763a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8763a]"
               >
                 Portfolio
@@ -791,7 +791,7 @@ export default function EmberOakPage() {
               <span aria-hidden="true" className="text-[#f5efe6]/30">
                 ·
               </span>
-              <Link
+              <Link prefetch={false}
                 href="/#contact"
                 className="inline-flex min-h-[44px] items-center px-2 font-semibold text-[#f5efe6] underline decoration-[#e8763a]/60 underline-offset-4 hover:decoration-[#e8763a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8763a]"
               >

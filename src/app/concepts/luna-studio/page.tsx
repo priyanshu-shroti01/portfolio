@@ -1,9 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
-import Link from "next/link";
-import { motion } from "framer-motion";
-import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from"react";
+import Link from"next/link";
+import { motion } from"framer-motion";
+import type { LucideIcon } from"lucide-react";
 import {
   CalendarDays,
   Car,
@@ -18,31 +18,31 @@ import {
   Scissors,
   Sparkles,
   Star,
-} from "lucide-react";
-import { BookingForm } from "./BookingForm";
-import { CrescentMark, HeroMoon, MoonPhases, Ornament, TileArcs } from "./art";
+} from"lucide-react";
+import { BookingForm } from"./BookingForm";
+import { CrescentMark, HeroMoon, MoonPhases, Ornament, TileArcs } from"./art";
 
 /* ---------------------------------- tokens --------------------------------- */
 
-const SERIF = "[font-family:var(--font-luna-serif),Georgia,serif]";
+const SERIF ="[font-family:var(--font-luna-serif),Georgia,serif]";
 
 const FOCUS =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9d4a5c]";
+ "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9d4a5c]";
 
 const BTN_PRIMARY = `inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#33222e] px-7 text-sm font-medium tracking-wide text-[#faf6f1] transition-colors hover:bg-[#4a3448] ${FOCUS}`;
 
 const BTN_GHOST = `inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#33222e]/25 px-7 text-sm font-medium tracking-wide text-[#33222e] transition-colors hover:border-[#9d4a5c] hover:text-[#9d4a5c] ${FOCUS}`;
 
-const CONTAINER = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
+const CONTAINER ="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
 
 /* ----------------------------------- data ---------------------------------- */
 
 const NAV_LINKS: ReadonlyArray<{ label: string; href: string }> = [
-  { label: "Services", href: "#services" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Team", href: "#team" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "Visit", href: "#visit" },
+  { label:"Services", href:"#services" },
+  { label:"Pricing", href:"#pricing" },
+  { label:"Team", href:"#team" },
+  { label:"Reviews", href:"#reviews" },
+  { label:"Visit", href:"#visit" },
 ];
 
 interface PriceItem {
@@ -60,48 +60,48 @@ interface PriceGroup {
 
 const PRICE_GROUPS: PriceGroup[] = [
   {
-    title: "Hair",
+    title:"Hair",
     icon: Scissors,
-    blurb: "Cuts and finishes shaped to how you actually wear your hair.",
+    blurb:"Cuts and finishes shaped to how you actually wear your hair.",
     items: [
-      { name: "Signature Cut & Finish", detail: "Consult, precision cut, wash & style", price: "from $85" },
-      { name: "Luxe Blowout & Style", detail: "Humidity-proof polish for Miami nights", price: "from $65" },
-      { name: "Curl Cut & Definition", detail: "Dry-cut technique for curls & coils", price: "from $95" },
-      { name: "Bridal & Event Styling", detail: "Trials, updos & on-location finishes", price: "from $150" },
+      { name:"Signature Cut & Finish", detail:"Consult, precision cut, wash & style", price:"from $85" },
+      { name:"Luxe Blowout & Style", detail:"Humidity-proof polish for Miami nights", price:"from $65" },
+      { name:"Curl Cut & Definition", detail:"Dry-cut technique for curls & coils", price:"from $95" },
+      { name:"Bridal & Event Styling", detail:"Trials, updos & on-location finishes", price:"from $150" },
     ],
   },
   {
-    title: "Color",
+    title:"Color",
     icon: Palette,
-    blurb: "Dimensional, lived-in color that grows out as gracefully as it starts.",
+    blurb:"Dimensional, lived-in color that grows out as gracefully as it starts.",
     items: [
-      { name: "Dimensional Balayage", detail: "Hand-painted, gloss & finish included", price: "from $220" },
-      { name: "Full Foil Highlight", detail: "Brightness from root to ends", price: "from $185" },
-      { name: "Root Retouch", detail: "Seamless single-process refresh", price: "from $95" },
-      { name: "Glaze & Gloss", detail: "Tone, shine & softness in 30 minutes", price: "from $60" },
-      { name: "Color Correction", detail: "Priced after an in-person consult", price: "by consult" },
+      { name:"Dimensional Balayage", detail:"Hand-painted, gloss & finish included", price:"from $220" },
+      { name:"Full Foil Highlight", detail:"Brightness from root to ends", price:"from $185" },
+      { name:"Root Retouch", detail:"Seamless single-process refresh", price:"from $95" },
+      { name:"Glaze & Gloss", detail:"Tone, shine & softness in 30 minutes", price:"from $60" },
+      { name:"Color Correction", detail:"Priced after an in-person consult", price:"by consult" },
     ],
   },
   {
-    title: "Treatments",
+    title:"Treatments",
     icon: Droplets,
-    blurb: "Restorative rituals for hair that lives in salt, sun and humidity.",
+    blurb:"Restorative rituals for hair that lives in salt, sun and humidity.",
     items: [
-      { name: "Keratin Smoothing", detail: "Weeks of frizz-free, wearable smoothness", price: "from $240" },
-      { name: "Bond-Repair Ritual", detail: "In-salon rebuild for stressed strands", price: "from $65" },
-      { name: "Scalp Renewal & Massage", detail: "Exfoliating, circulation-boosting reset", price: "from $75" },
-      { name: "Deep-Conditioning Masque", detail: "Steam-assisted moisture infusion", price: "from $55" },
+      { name:"Keratin Smoothing", detail:"Weeks of frizz-free, wearable smoothness", price:"from $240" },
+      { name:"Bond-Repair Ritual", detail:"In-salon rebuild for stressed strands", price:"from $65" },
+      { name:"Scalp Renewal & Massage", detail:"Exfoliating, circulation-boosting reset", price:"from $75" },
+      { name:"Deep-Conditioning Masque", detail:"Steam-assisted moisture infusion", price:"from $55" },
     ],
   },
   {
-    title: "Beauty",
+    title:"Beauty",
     icon: Sparkles,
-    blurb: "Finishing touches — brows, lashes and glow to match the hair.",
+    blurb:"Finishing touches — brows, lashes and glow to match the hair.",
     items: [
-      { name: "Brow Shaping & Tint", detail: "Mapped, shaped & softly tinted", price: "from $45" },
-      { name: "Lash Lift & Tint", detail: "Low-maintenance lift, no extensions", price: "from $85" },
-      { name: "Signature Event Makeup", detail: "Camera-ready, skin-first artistry", price: "from $95" },
-      { name: "Radiance Facial", detail: "Cleanse, exfoliate, massage & mask", price: "from $110" },
+      { name:"Brow Shaping & Tint", detail:"Mapped, shaped & softly tinted", price:"from $45" },
+      { name:"Lash Lift & Tint", detail:"Low-maintenance lift, no extensions", price:"from $85" },
+      { name:"Signature Event Makeup", detail:"Camera-ready, skin-first artistry", price:"from $95" },
+      { name:"Radiance Facial", detail:"Cleanse, exfoliate, massage & mask", price:"from $110" },
     ],
   },
 ];
@@ -114,19 +114,19 @@ interface Feature {
 
 const FEATURES: Feature[] = [
   {
-    title: "Consultation first",
+    title:"Consultation first",
     icon: MessageCircle,
-    copy: "Every appointment opens with an unhurried consultation — inspiration photos, hair history, honest recommendations — so we agree on the destination before a single snip.",
+    copy:"Every appointment opens with an unhurried consultation — inspiration photos, hair history, honest recommendations — so we agree on the destination before a single snip.",
   },
   {
-    title: "Premium products only",
+    title:"Premium products only",
     icon: Gem,
-    copy: "Our backbar carries salon-grade color, bond-repair and finishing lines chosen for Miami heat and humidity — and we’ll tell you exactly what we used and why.",
+    copy:"Our backbar carries salon-grade color, bond-repair and finishing lines chosen for Miami heat and humidity — and we’ll tell you exactly what we used and why.",
   },
   {
-    title: "Unhurried by design",
+    title:"Unhurried by design",
     icon: Clock,
-    copy: "We book fewer chairs per hour than most salons, so your stylist’s attention stays exactly where it belongs: on one head of hair. Yours.",
+    copy:"We book fewer chairs per hour than most salons, so your stylist’s attention stays exactly where it belongs: on one head of hair. Yours.",
   },
 ];
 
@@ -139,28 +139,28 @@ interface Stylist {
 
 const TEAM: Stylist[] = [
   {
-    name: "Marisol",
-    role: "Master Colorist",
-    specialty: "Balayage, lived-in blondes & color correction",
-    gradient: "from-[#f4d8cf] to-[#e5b9c1]",
+    name:"Marisol",
+    role:"Master Colorist",
+    specialty:"Balayage, lived-in blondes & color correction",
+    gradient:"from-[#f4d8cf] to-[#e5b9c1]",
   },
   {
-    name: "Elena",
-    role: "Cutting Specialist",
-    specialty: "Precision bobs, soft layers & razor work",
-    gradient: "from-[#efe0cd] to-[#dcc3a8]",
+    name:"Elena",
+    role:"Cutting Specialist",
+    specialty:"Precision bobs, soft layers & razor work",
+    gradient:"from-[#efe0cd] to-[#dcc3a8]",
   },
   {
-    name: "Camille",
-    role: "Texture Specialist",
-    specialty: "Curl cuts, silk press & healthy-hair plans",
-    gradient: "from-[#e8d8e2] to-[#cfb4c9]",
+    name:"Camille",
+    role:"Texture Specialist",
+    specialty:"Curl cuts, silk press & healthy-hair plans",
+    gradient:"from-[#e8d8e2] to-[#cfb4c9]",
   },
   {
-    name: "Sofia",
-    role: "Bridal & Beauty",
-    specialty: "Event styling, makeup & lash artistry",
-    gradient: "from-[#f2dcd2] to-[#ddb8ab]",
+    name:"Sofia",
+    role:"Bridal & Beauty",
+    specialty:"Event styling, makeup & lash artistry",
+    gradient:"from-[#f2dcd2] to-[#ddb8ab]",
   },
 ];
 
@@ -175,60 +175,60 @@ interface Tile {
 
 const TILES: Tile[] = [
   {
-    label: "Honey Balayage",
-    sublabel: "Color story No. 01",
-    tileClass: "bg-gradient-to-br from-[#f2d3b3] via-[#e9bd94] to-[#d9a179]",
-    textClass: "text-[#4a2e1c]",
-    arcClass: "text-[#4a2e1c]",
-    span: "md:row-span-2",
+    label:"Honey Balayage",
+    sublabel:"Color story No. 01",
+    tileClass:"bg-gradient-to-br from-[#f2d3b3] via-[#e9bd94] to-[#d9a179]",
+    textClass:"text-[#4a2e1c]",
+    arcClass:"text-[#4a2e1c]",
+    span:"md:row-span-2",
   },
   {
-    label: "Glass Gloss",
-    sublabel: "Shine ritual",
-    tileClass: "bg-gradient-to-br from-[#f6dcd6] via-[#eec4c4] to-[#dfa5ad]",
-    textClass: "text-[#5c2733]",
-    arcClass: "text-[#5c2733]",
-    span: "",
+    label:"Glass Gloss",
+    sublabel:"Shine ritual",
+    tileClass:"bg-gradient-to-br from-[#f6dcd6] via-[#eec4c4] to-[#dfa5ad]",
+    textClass:"text-[#5c2733]",
+    arcClass:"text-[#5c2733]",
+    span:"",
   },
   {
-    label: "Bridal Updo",
-    sublabel: "Event styling",
-    tileClass: "bg-gradient-to-br from-[#e9dce8] via-[#d8c2d6] to-[#bf9fc0]",
-    textClass: "text-[#3f2440]",
-    arcClass: "text-[#3f2440]",
-    span: "",
+    label:"Bridal Updo",
+    sublabel:"Event styling",
+    tileClass:"bg-gradient-to-br from-[#e9dce8] via-[#d8c2d6] to-[#bf9fc0]",
+    textClass:"text-[#3f2440]",
+    arcClass:"text-[#3f2440]",
+    span:"",
   },
   {
-    label: "Lived-in Blonde",
-    sublabel: "Color story No. 02",
-    tileClass: "bg-gradient-to-br from-[#f6ead3] via-[#eed9b4] to-[#ddc094]",
-    textClass: "text-[#54401f]",
-    arcClass: "text-[#54401f]",
-    span: "md:col-span-2",
+    label:"Lived-in Blonde",
+    sublabel:"Color story No. 02",
+    tileClass:"bg-gradient-to-br from-[#f6ead3] via-[#eed9b4] to-[#ddc094]",
+    textClass:"text-[#54401f]",
+    arcClass:"text-[#54401f]",
+    span:"md:col-span-2",
   },
   {
-    label: "Silk Press",
-    sublabel: "Texture ritual",
-    tileClass: "bg-gradient-to-br from-[#4a3348] via-[#3a2837] to-[#241823]",
-    textClass: "text-[#f3e7e2]",
-    arcClass: "text-[#f3e7e2]",
-    span: "",
+    label:"Silk Press",
+    sublabel:"Texture ritual",
+    tileClass:"bg-gradient-to-br from-[#4a3348] via-[#3a2837] to-[#241823]",
+    textClass:"text-[#f3e7e2]",
+    arcClass:"text-[#f3e7e2]",
+    span:"",
   },
   {
-    label: "Editorial Waves",
-    sublabel: "Finish work",
-    tileClass: "bg-gradient-to-br from-[#f0cfc7] via-[#e2ada6] to-[#c98b93]",
-    textClass: "text-[#4d1f28]",
-    arcClass: "text-[#4d1f28]",
-    span: "",
+    label:"Editorial Waves",
+    sublabel:"Finish work",
+    tileClass:"bg-gradient-to-br from-[#f0cfc7] via-[#e2ada6] to-[#c98b93]",
+    textClass:"text-[#4d1f28]",
+    arcClass:"text-[#4d1f28]",
+    span:"",
   },
   {
-    label: "Studio Light",
-    sublabel: "The space",
-    tileClass: "bg-gradient-to-br from-[#fdf8f2] via-[#f4e8da] to-[#e7d3c0]",
-    textClass: "text-[#5c4a55]",
-    arcClass: "text-[#b1596b]",
-    span: "md:col-span-2",
+    label:"Studio Light",
+    sublabel:"The space",
+    tileClass:"bg-gradient-to-br from-[#fdf8f2] via-[#f4e8da] to-[#e7d3c0]",
+    textClass:"text-[#5c4a55]",
+    arcClass:"text-[#b1596b]",
+    span:"md:col-span-2",
   },
 ];
 
@@ -240,29 +240,29 @@ interface Review {
 
 const REVIEWS: Review[] = [
   {
-    name: "Camila R.",
-    service: "Dimensional Balayage",
+    name:"Camila R.",
+    service:"Dimensional Balayage",
     quote:
-      "Marisol took me from box-dye brunette to the softest honey balayage without wrecking my hair. Three people at work asked for the studio’s name by Friday.",
+     "Marisol took me from box-dye brunette to the softest honey balayage without wrecking my hair. Three people at work asked for the studio’s name by Friday.",
   },
   {
-    name: "Whitney S.",
-    service: "Cut & Blowout",
+    name:"Whitney S.",
+    service:"Cut & Blowout",
     quote:
-      "The consultation is the real thing — photos, honest advice, an actual plan. Nobody rushed me out of the chair, and the blowout survived four days of Miami humidity.",
+     "The consultation is the real thing — photos, honest advice, an actual plan. Nobody rushed me out of the chair, and the blowout survived four days of Miami humidity.",
   },
   {
-    name: "Ariana M.",
-    service: "Bridal Styling",
+    name:"Ariana M.",
+    service:"Bridal Styling",
     quote:
-      "I booked a bridal trial and left in happy tears. On the wedding day my updo outlasted the ceremony, the dancing and a ten-minute downpour on the terrace.",
+     "I booked a bridal trial and left in happy tears. On the wedding day my updo outlasted the ceremony, the dancing and a ten-minute downpour on the terrace.",
   },
 ];
 
 const HOURS: ReadonlyArray<{ days: string; time: string }> = [
-  { days: "Tuesday – Friday", time: "9:00 AM – 7:00 PM" },
-  { days: "Saturday", time: "9:00 AM – 5:00 PM" },
-  { days: "Sunday & Monday", time: "Closed" },
+  { days:"Tuesday – Friday", time:"9:00 AM – 7:00 PM" },
+  { days:"Saturday", time:"9:00 AM – 5:00 PM" },
+  { days:"Sunday & Monday", time:"Closed" },
 ];
 
 /* --------------------------------- helpers --------------------------------- */
@@ -281,7 +281,7 @@ function Reveal({
       className={className}
       initial={{ opacity: 0, y: 26 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-70px" }}
+      viewport={{ once: true, margin:"-70px" }}
       transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
@@ -311,7 +311,7 @@ function SectionHeading({
   center?: boolean;
 }) {
   return (
-    <Reveal className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
+    <Reveal className={center ?"mx-auto max-w-2xl text-center" :"max-w-2xl"}>
       <Eyebrow>{eyebrow}</Eyebrow>
       <h2 id={titleId} className={`${SERIF} mt-3 text-4xl text-[#33222e] sm:text-5xl`}>
         {title}
@@ -352,13 +352,13 @@ export default function LunaStudioPage() {
             Priyanshu Shroti
           </p>
           <div className="flex items-center gap-5">
-            <Link
-              href="/#websites"
+            <Link prefetch={false}
+              href="/#concepts"
               className={`inline-flex min-h-[44px] items-center underline-offset-4 transition-colors hover:text-white hover:underline ${FOCUS}`}
             >
               Portfolio
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/#contact"
               className={`inline-flex min-h-[44px] items-center font-medium text-[#e6a9b4] underline-offset-4 transition-colors hover:text-white hover:underline ${FOCUS}`}
             >
@@ -861,13 +861,13 @@ export default function LunaStudioPage() {
               customers or reviews are represented.
             </p>
             <div className="flex items-center gap-5">
-              <Link
-                href="/#websites"
+              <Link prefetch={false}
+                href="/#concepts"
                 className={`inline-flex min-h-[44px] items-center underline-offset-4 transition-colors hover:text-white hover:underline ${FOCUS}`}
               >
                 Portfolio
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/#contact"
                 className={`inline-flex min-h-[44px] items-center font-medium text-[#e6a9b4] underline-offset-4 transition-colors hover:text-white hover:underline ${FOCUS}`}
               >

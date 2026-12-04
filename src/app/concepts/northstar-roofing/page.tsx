@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { motion } from "framer-motion";
+import Link from"next/link";
+import { motion } from"framer-motion";
 import {
   ArrowRight,
   Building2,
@@ -18,118 +18,118 @@ import {
   Phone,
   ShieldCheck,
   Star,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
-import { FullQuoteForm, MiniQuoteForm } from "./forms";
+} from"lucide-react";
+import type { LucideIcon } from"lucide-react";
+import type { ReactNode } from"react";
+import { FullQuoteForm, MiniQuoteForm } from"./forms";
 
-const PHONE_DISPLAY = "(555) 012-4788";
-const PHONE_TEL = "tel:+15550124788";
-const EMAIL = "hello@northstarroofing.example";
-const ADDRESS = "4820 Trailview Parkway, Suite 210, Fort Worth, TX 76107";
+const PHONE_DISPLAY ="(555) 012-4788";
+const PHONE_TEL ="tel:+15550124788";
+const EMAIL ="hello@northstarroofing.example";
+const ADDRESS ="4820 Trailview Parkway, Suite 210, Fort Worth, TX 76107";
 
 const NAV_LINKS: { label: string; href: string }[] = [
-  { label: "Services", href: "#services" },
-  { label: "Why Us", href: "#why-us" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "Areas", href: "#areas" },
-  { label: "Contact", href: "#contact" },
+  { label:"Services", href:"#services" },
+  { label:"Why Us", href:"#why-us" },
+  { label:"Gallery", href:"#gallery" },
+  { label:"Reviews", href:"#reviews" },
+  { label:"Areas", href:"#areas" },
+  { label:"Contact", href:"#contact" },
 ];
 
 const SERVICES: { icon: LucideIcon; title: string; blurb: string }[] = [
   {
     icon: Hammer,
-    title: "Roof Repair",
+    title:"Roof Repair",
     blurb:
-      "Leaks, missing shingles, flashing failures, and wind damage — diagnosed properly and fixed right the first time, with matched materials.",
+     "Leaks, missing shingles, flashing failures, and wind damage — diagnosed properly and fixed right the first time, with matched materials.",
   },
   {
     icon: Layers,
-    title: "Roof Replacement",
+    title:"Roof Replacement",
     blurb:
-      "Full tear-off and re-roof with architectural shingle, metal, or tile systems, installed to manufacturer spec by a dedicated crew.",
+     "Full tear-off and re-roof with architectural shingle, metal, or tile systems, installed to manufacturer spec by a dedicated crew.",
   },
   {
     icon: CloudLightning,
-    title: "Storm Damage Restoration",
+    title:"Storm Damage Restoration",
     blurb:
-      "Hail and wind are a fact of life in North Texas. We document damage thoroughly and restore your roof from decking to ridge cap.",
+     "Hail and wind are a fact of life in North Texas. We document damage thoroughly and restore your roof from decking to ridge cap.",
   },
   {
     icon: Droplets,
-    title: "Gutter Systems",
+    title:"Gutter Systems",
     blurb:
-      "Seamless gutters, oversized downspouts, and leaf protection sized for Texas downpours — protecting your foundation as well as your roof.",
+     "Seamless gutters, oversized downspouts, and leaf protection sized for Texas downpours — protecting your foundation as well as your roof.",
   },
   {
     icon: ClipboardCheck,
-    title: "Roof Inspections",
+    title:"Roof Inspections",
     blurb:
-      "Free, no-obligation inspections with a photo report you keep. Ideal before buying, selling, or after any major storm rolls through.",
+     "Free, no-obligation inspections with a photo report you keep. Ideal before buying, selling, or after any major storm rolls through.",
   },
   {
     icon: Building2,
-    title: "Commercial Roofing",
+    title:"Commercial Roofing",
     blurb:
-      "TPO, modified bitumen, and metal systems for offices, retail, and light industrial — scheduled around your business, not ours.",
+     "TPO, modified bitumen, and metal systems for offices, retail, and light industrial — scheduled around your business, not ours.",
   },
 ];
 
 const WHY_FEATURES: { icon: LucideIcon; title: string; copy: string }[] = [
   {
     icon: ShieldCheck,
-    title: "Workmanship warranty in writing",
+    title:"Workmanship warranty in writing",
     copy:
-      "Every full roof we install is covered by our own workmanship warranty on top of the manufacturer warranty — and both are registered in your name before we leave.",
+     "Every full roof we install is covered by our own workmanship warranty on top of the manufacturer warranty — and both are registered in your name before we leave.",
   },
   {
     icon: FileCheck2,
-    title: "Insurance-claim guidance",
+    title:"Insurance-claim guidance",
     copy:
-      "After a storm, we document the damage, meet your adjuster on site, and walk you through the claim paperwork so nothing gets missed or rushed.",
+     "After a storm, we document the damage, meet your adjuster on site, and walk you through the claim paperwork so nothing gets missed or rushed.",
   },
   {
     icon: HardHat,
-    title: "Local, supervised crews",
+    title:"Local, supervised crews",
     copy:
-      "Your roof is built by crews who live and work in the Metroplex, led by a supervisor who is on your site — not managing three jobs from a truck across town.",
+     "Your roof is built by crews who live and work in the Metroplex, led by a supervisor who is on your site — not managing three jobs from a truck across town.",
   },
 ];
 
 const PROCESS_STEPS: { step: string; title: string; copy: string }[] = [
   {
-    step: "01",
-    title: "Free inspection",
+    step:"01",
+    title:"Free inspection",
     copy:
-      "We walk the roof, attic to ridge, and hand you a photo report of exactly what we found — even if the news is that your roof is fine.",
+     "We walk the roof, attic to ridge, and hand you a photo report of exactly what we found — even if the news is that your roof is fine.",
   },
   {
-    step: "02",
-    title: "Clear written estimate",
+    step:"02",
+    title:"Clear written estimate",
     copy:
-      "Line-item pricing with material options explained in plain English. No pressure tactics, no mystery numbers, no expiring discounts.",
+     "Line-item pricing with material options explained in plain English. No pressure tactics, no mystery numbers, no expiring discounts.",
   },
   {
-    step: "03",
-    title: "Build day",
+    step:"03",
+    title:"Build day",
     copy:
-      "A dedicated crew protects your landscaping, builds to manufacturer spec, and runs a magnetic sweep for nails before leaving your property.",
+     "A dedicated crew protects your landscaping, builds to manufacturer spec, and runs a magnetic sweep for nails before leaving your property.",
   },
   {
-    step: "04",
-    title: "Walkthrough & warranty",
+    step:"04",
+    title:"Walkthrough & warranty",
     copy:
-      "We inspect the finished roof together, answer every question, and register your workmanship and manufacturer warranties on the spot.",
+     "We inspect the finished roof together, answer every question, and register your workmanship and manufacturer warranties on the spot.",
   },
 ];
 
 const SHINGLE_ROWS =
-  "repeating-linear-gradient(0deg, rgba(2,6,23,0.28) 0px, rgba(2,6,23,0.28) 2px, transparent 2px, transparent 15px)";
+ "repeating-linear-gradient(0deg, rgba(2,6,23,0.28) 0px, rgba(2,6,23,0.28) 2px, transparent 2px, transparent 15px)";
 const WEATHER_STREAKS =
-  "repeating-linear-gradient(105deg, rgba(2,6,23,0.16) 0px, rgba(2,6,23,0.16) 7px, transparent 7px, transparent 24px)";
+ "repeating-linear-gradient(105deg, rgba(2,6,23,0.16) 0px, rgba(2,6,23,0.16) 7px, transparent 7px, transparent 24px)";
 const AMBER_SHEEN =
-  "linear-gradient(150deg, rgba(245,158,11,0.28) 0%, rgba(245,158,11,0) 48%)";
+ "linear-gradient(150deg, rgba(245,158,11,0.28) 0%, rgba(245,158,11,0) 48%)";
 
 const GALLERY_TILES: {
   title: string;
@@ -138,38 +138,38 @@ const GALLERY_TILES: {
   after: string;
 }[] = [
   {
-    title: "Asphalt Shingle Replacement",
-    city: "Plano",
+    title:"Asphalt Shingle Replacement",
+    city:"Plano",
     before: `${WEATHER_STREAKS}, ${SHINGLE_ROWS}, linear-gradient(155deg, #8a7a63 0%, #5c4f40 100%)`,
     after: `${AMBER_SHEEN}, ${SHINGLE_ROWS}, linear-gradient(155deg, #334155 0%, #0f172a 100%)`,
   },
   {
-    title: "Hail Damage Restoration",
-    city: "McKinney",
+    title:"Hail Damage Restoration",
+    city:"McKinney",
     before: `${WEATHER_STREAKS}, ${SHINGLE_ROWS}, linear-gradient(155deg, #7d7468 0%, #4c463d 100%)`,
     after: `${AMBER_SHEEN}, ${SHINGLE_ROWS}, linear-gradient(155deg, #3f4a5f 0%, #111a2e 100%)`,
   },
   {
-    title: "Standing-Seam Metal Roof",
-    city: "Fort Worth",
+    title:"Standing-Seam Metal Roof",
+    city:"Fort Worth",
     before: `${WEATHER_STREAKS}, ${SHINGLE_ROWS}, linear-gradient(155deg, #6e6257 0%, #453c33 100%)`,
     after: `${AMBER_SHEEN}, repeating-linear-gradient(90deg, rgba(2,6,23,0.3) 0px, rgba(2,6,23,0.3) 2px, transparent 2px, transparent 22px), linear-gradient(155deg, #47566e 0%, #131c30 100%)`,
   },
   {
-    title: "Full Tear-Off & Re-Deck",
-    city: "Arlington",
+    title:"Full Tear-Off & Re-Deck",
+    city:"Arlington",
     before: `${WEATHER_STREAKS}, ${SHINGLE_ROWS}, linear-gradient(155deg, #857263 0%, #52443a 100%)`,
     after: `${AMBER_SHEEN}, ${SHINGLE_ROWS}, linear-gradient(155deg, #2f3b52 0%, #0d1526 100%)`,
   },
   {
-    title: "Gutter & Fascia Upgrade",
-    city: "Frisco",
+    title:"Gutter & Fascia Upgrade",
+    city:"Frisco",
     before: `${WEATHER_STREAKS}, ${SHINGLE_ROWS}, linear-gradient(155deg, #79705f 0%, #4a4336 100%)`,
     after: `${AMBER_SHEEN}, ${SHINGLE_ROWS}, linear-gradient(155deg, #384863 0%, #101a2d 100%)`,
   },
   {
-    title: "Commercial TPO System",
-    city: "Dallas",
+    title:"Commercial TPO System",
+    city:"Dallas",
     before: `${WEATHER_STREAKS}, ${SHINGLE_ROWS}, linear-gradient(155deg, #6f6a60 0%, #423e36 100%)`,
     after: `${AMBER_SHEEN}, repeating-linear-gradient(0deg, rgba(2,6,23,0.18) 0px, rgba(2,6,23,0.18) 2px, transparent 2px, transparent 30px), linear-gradient(155deg, #52607a 0%, #162036 100%)`,
   },
@@ -178,33 +178,33 @@ const GALLERY_TILES: {
 const REVIEWS: { quote: string; name: string; city: string }[] = [
   {
     quote:
-      "Hail took out half the neighborhood last spring. Northstar met our adjuster on the roof, handled the paperwork, and the new roof was on before some neighbors had even gotten a callback.",
-    name: "Marcus T.",
-    city: "Frisco",
+     "Hail took out half the neighborhood last spring. Northstar met our adjuster on the roof, handled the paperwork, and the new roof was on before some neighbors had even gotten a callback.",
+    name:"Marcus T.",
+    city:"Frisco",
   },
   {
     quote:
-      "Tear-off to final sweep in one day, and the yard was cleaner when they left than when they arrived. The supervisor walked the whole roof with me before asking for a dime.",
-    name: "Dana R.",
-    city: "Fort Worth",
+     "Tear-off to final sweep in one day, and the yard was cleaner when they left than when they arrived. The supervisor walked the whole roof with me before asking for a dime.",
+    name:"Dana R.",
+    city:"Fort Worth",
   },
   {
     quote:
-      "Two other companies quoted me a full replacement. Northstar inspected it, showed me photos, and fixed the actual problem for a fraction of that. That honesty won all my future business.",
-    name: "Priya K.",
-    city: "Plano",
+     "Two other companies quoted me a full replacement. Northstar inspected it, showed me photos, and fixed the actual problem for a fraction of that. That honesty won all my future business.",
+    name:"Priya K.",
+    city:"Plano",
   },
 ];
 
 const CITIES: string[] = [
-  "Dallas",
-  "Fort Worth",
-  "Plano",
-  "Arlington",
-  "Frisco",
-  "McKinney",
-  "Irving",
-  "Denton",
+ "Dallas",
+ "Fort Worth",
+ "Plano",
+ "Arlington",
+ "Frisco",
+ "McKinney",
+ "Irving",
+ "Denton",
 ];
 
 function Reveal({
@@ -220,7 +220,7 @@ function Reveal({
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={{ once: true, margin:"-60px" }}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
@@ -271,14 +271,14 @@ function SectionIntro({
     <Reveal className="max-w-2xl">
       <p
         className={`text-xs font-bold uppercase tracking-[0.22em] ${
-          dark ? "text-amber-400" : "text-amber-700"
+          dark ?"text-amber-400" :"text-amber-700"
         }`}
       >
         {eyebrow}
       </p>
       <h2
         className={`mt-3 text-3xl font-bold tracking-tight sm:text-4xl [font-family:var(--font-ns-display)] ${
-          dark ? "text-white" : "text-slate-900"
+          dark ?"text-white" :"text-slate-900"
         }`}
       >
         {title}
@@ -286,7 +286,7 @@ function SectionIntro({
       {copy ? (
         <p
           className={`mt-4 text-base leading-relaxed ${
-            dark ? "text-slate-300" : "text-slate-600"
+            dark ?"text-slate-300" :"text-slate-600"
           }`}
         >
           {copy}
@@ -315,7 +315,7 @@ function Stars() {
 }
 
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400";
+ "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400";
 
 export default function NorthstarRoofingConcept() {
   return (
@@ -328,13 +328,13 @@ export default function NorthstarRoofingConcept() {
             Priyanshu Shroti
           </p>
           <p className="flex items-center gap-5">
-            <Link
-              href="/#websites"
+            <Link prefetch={false}
+              href="/#concepts"
               className={`-my-1.5 inline-flex min-h-[44px] items-center py-1.5 font-medium text-slate-300 underline decoration-slate-600 underline-offset-4 transition hover:text-white ${focusRing}`}
             >
               Portfolio
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/#contact"
               className={`-my-1.5 inline-flex min-h-[44px] items-center py-1.5 font-medium text-amber-400 underline decoration-amber-400/40 underline-offset-4 transition hover:text-amber-300 ${focusRing}`}
             >
@@ -353,7 +353,7 @@ export default function NorthstarRoofingConcept() {
           >
             <RoofMark className="h-9 w-9" />
             <span className="text-base font-bold tracking-tight text-white sm:text-lg [font-family:var(--font-ns-display)]">
-              Northstar{" "}
+              Northstar{""}
               <span className="hidden font-semibold text-slate-400 min-[400px]:inline">
                 Roofing
               </span>
@@ -406,7 +406,7 @@ export default function NorthstarRoofingConcept() {
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(900px 520px at 85% -10%, rgba(245,158,11,0.16), transparent 62%), radial-gradient(720px 460px at -12% 34%, rgba(59,130,246,0.12), transparent 62%), linear-gradient(180deg, #0f172a 0%, #0b1222 55%, #0a0f1d 100%)",
+               "radial-gradient(900px 520px at 85% -10%, rgba(245,158,11,0.16), transparent 62%), radial-gradient(720px 460px at -12% 34%, rgba(59,130,246,0.12), transparent 62%), linear-gradient(180deg, #0f172a 0%, #0b1222 55%, #0a0f1d 100%)",
             }}
           />
           <svg
@@ -433,7 +433,7 @@ export default function NorthstarRoofingConcept() {
                   Dallas–Fort Worth, Texas
                 </p>
                 <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl [font-family:var(--font-ns-display)]">
-                  A stronger roof over everything{" "}
+                  A stronger roof over everything{""}
                   <span className="text-amber-400">you love.</span>
                 </h1>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
@@ -464,9 +464,9 @@ export default function NorthstarRoofingConcept() {
               <Reveal delay={0.18}>
                 <ul className="mt-8 flex flex-wrap gap-2.5">
                   {[
-                    { icon: ShieldCheck, label: "Licensed & insured" },
-                    { icon: ClipboardCheck, label: "Free inspections" },
-                    { icon: CloudLightning, label: "Storm damage specialists" },
+                    { icon: ShieldCheck, label:"Licensed & insured" },
+                    { icon: ClipboardCheck, label:"Free inspections" },
+                    { icon: CloudLightning, label:"Storm damage specialists" },
                   ].map((chip) => (
                     <li
                       key={chip.label}
@@ -585,7 +585,7 @@ export default function NorthstarRoofingConcept() {
                   key={step.step}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
+                  viewport={{ once: true, margin:"-60px" }}
                   transition={{
                     duration: 0.55,
                     delay: index * 0.06,
@@ -718,13 +718,13 @@ export default function NorthstarRoofingConcept() {
               </ul>
               <p className="mt-5 text-sm text-slate-500">
                 Don&apos;t see your city? If you&apos;re within an hour of the
-                Metroplex, call{" "}
+                Metroplex, call{""}
                 <a
                   href={PHONE_TEL}
                   className={`font-semibold text-slate-900 underline decoration-amber-400 underline-offset-4 transition hover:text-amber-700 ${focusRing}`}
                 >
                   {PHONE_DISPLAY}
-                </a>{" "}
+                </a>{""}
                 — chances are we cover you.
               </p>
             </Reveal>
@@ -738,7 +738,7 @@ export default function NorthstarRoofingConcept() {
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(700px 420px at 100% 0%, rgba(245,158,11,0.12), transparent 60%), linear-gradient(180deg, #0f172a 0%, #0b1120 100%)",
+               "radial-gradient(700px 420px at 100% 0%, rgba(245,158,11,0.12), transparent 60%), linear-gradient(180deg, #0f172a 0%, #0b1120 100%)",
             }}
           />
           <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-4 py-16 md:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
@@ -838,7 +838,7 @@ export default function NorthstarRoofingConcept() {
               <div className="flex items-center gap-2.5">
                 <RoofMark className="h-9 w-9" />
                 <span className="text-lg font-bold tracking-tight text-white [font-family:var(--font-ns-display)]">
-                  Northstar{" "}
+                  Northstar{""}
                   <span className="font-semibold text-slate-400">Roofing</span>
                 </span>
               </div>
@@ -897,13 +897,13 @@ export default function NorthstarRoofingConcept() {
               designed &amp; built by Priyanshu Shroti.
             </p>
             <p className="flex items-center gap-5">
-              <Link
-                href="/#websites"
+              <Link prefetch={false}
+                href="/#concepts"
                 className={`-my-1.5 inline-flex min-h-[44px] items-center py-1.5 font-medium text-slate-400 underline decoration-slate-600 underline-offset-4 transition hover:text-white ${focusRing}`}
               >
                 Portfolio
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/#contact"
                 className={`-my-1.5 inline-flex min-h-[44px] items-center py-1.5 font-medium text-amber-400 underline decoration-amber-400/40 underline-offset-4 transition hover:text-amber-300 ${focusRing}`}
               >
@@ -918,7 +918,7 @@ export default function NorthstarRoofingConcept() {
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-slate-950/95 backdrop-blur md:hidden">
         <div
           className="mx-auto flex w-full max-w-6xl gap-3 px-4 pt-3"
-          style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
+          style={{ paddingBottom:"calc(0.75rem + env(safe-area-inset-bottom))" }}
         >
           <a
             href={PHONE_TEL}

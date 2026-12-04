@@ -1,94 +1,97 @@
-"use client";
+import { SectionHead } from "@/components/ui";
+import { CERTIFICATIONS, EDUCATION, EXPERIENCE, RECOGNITION, STACK } from "@/data/about";
 
-import { Boxes, Cpu, GitBranch, Rocket } from "lucide-react";
-import { Reveal } from "@/components/animations/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { staggerContainer, fadeUp } from "@/lib/motion";
-import { motion } from "framer-motion";
-
-const FOCUS = [
-  {
-    icon: Boxes,
-    title: "Across the stack",
-    body: "Interfaces, APIs, and data models — built to work together, not just in isolation.",
-  },
-  {
-    icon: Cpu,
-    title: "AI & LLM systems",
-    body: "Bringing language models into products with retrieval, tool use, and automation.",
-  },
-  {
-    icon: GitBranch,
-    title: "Infrastructure & DevOps",
-    body: "Hosting, deployment, and the server-side plumbing that keeps systems reliable.",
-  },
-  {
-    icon: Rocket,
-    title: "Product-minded",
-    body: "Shipping real, usable software — from developer tooling to full applications.",
-  },
-];
+function Group({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="border-t border-line pt-4">
+      <h3 className="eyebrow">{title}</h3>
+      <div className="mt-3">{children}</div>
+    </div>
+  );
+}
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-24 py-24 sm:py-32">
-      <div className="mx-auto max-w-content px-5 sm:px-8">
-        <SectionHeading
-          eyebrow="About"
-          title="A software engineer who ships across the stack."
-          align="left"
-        />
-
-        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
-          <div className="flex flex-col gap-6">
-            <Reveal>
-              <p className="text-lg leading-relaxed text-ink">
-                I&apos;m Priyanshu Shroti — a software engineer focused on building
-                reliable products across the stack, from polished interfaces and
-                APIs to automation, infrastructure, and AI-powered systems.
+    <section aria-labelledby="about-title" id="about" className="border-t border-line bg-raised py-16 sm:py-24">
+      <div className="page-x">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <SectionHead id="about-title" index="04" label="About" title="Hi, I'm Priyanshu." />
+            <div className="mt-6 space-y-4 text-[1.05rem] leading-relaxed text-ink-2">
+              <p>
+                I&apos;m a full-stack and backend engineer from India. I studied Computer Science and Engineering at
+                GD Goenka University in Gurugram, and while I was there I started Shroti Host, a web hosting business,
+                and built the software it runs on.
               </p>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <p className="leading-relaxed text-ink-muted">
-                My work spans full-stack engineering, LLM applications, backend
-                services, and the hosting and infrastructure that runs them. I&apos;m
-                comfortable moving between a React frontend, a Node or Python
-                backend, a database schema, and a Linux server — and I like the
-                automation and developer tooling that ties all of it together.
+              <p>
+                I like the part of the job that starts after the code runs: deploys that check themselves and roll back
+                cleanly, tools that refuse the wrong action instead of trusting someone to notice, and tracing a slow
+                page or a failed payment to its real cause.
               </p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="leading-relaxed text-ink-muted">
-                I care about systems that hold up in production: clear
-                architecture, sensible abstractions, and code that other people
-                can pick up and extend.
+              <p>
+                I&apos;m looking for a full-time full-stack, backend or applied-AI engineering role, and I take
+                freelance projects.
               </p>
-            </Reveal>
+            </div>
           </div>
 
-          <motion.div
-            variants={staggerContainer(0.1)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="grid grid-cols-1 gap-4 sm:grid-cols-2"
-          >
-            {FOCUS.map((item) => (
-              <motion.div
-                key={item.title}
-                variants={fadeUp}
-                className="group rounded-2xl border border-surface-border bg-white/[0.02] p-5 transition-colors duration-300 hover:border-accent-violet/40 hover:bg-white/[0.04]"
-              >
-                <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-surface-border bg-white/[0.03] text-accent-violet transition-colors group-hover:text-accent-cyan">
-                  <item.icon className="h-5 w-5" />
-                </span>
-                <h3 className="mb-1.5 font-display text-base font-semibold text-ink">
-                  {item.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-ink-muted">{item.body}</p>
-              </motion.div>
+          <div className="grid content-start gap-6 lg:col-span-5 lg:col-start-8">
+            <Group title="Education">
+              <p className="font-medium">{EDUCATION.degree}</p>
+              <p className="text-ink-2">
+                {EDUCATION.school}, {EDUCATION.years}
+              </p>
+            </Group>
+            <Group title="Experience">
+              <ul className="space-y-3">
+                {EXPERIENCE.map((e) => (
+                  <li key={e.role}>
+                    <p className="font-medium">
+                      {e.role}, {e.org}
+                    </p>
+                    <p className="text-ink-2">{e.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </Group>
+            <Group title="Recognition">
+              {RECOGNITION.map((r) => (
+                <div key={r.title}>
+                  <p className="font-medium">{r.title}</p>
+                  <p className="text-ink-2">{r.detail}</p>
+                </div>
+              ))}
+            </Group>
+            <Group title="Certifications">
+              <ul className="space-y-1">
+                {CERTIFICATIONS.map((c) => (
+                  <li key={c.title}>
+                    <span className="font-medium">{c.title}</span> <span className="text-ink-2">· {c.issuer}</span>
+                  </li>
+                ))}
+              </ul>
+            </Group>
+          </div>
+        </div>
+
+        <div className="mt-16">
+          <h3 className="font-display text-2xl font-semibold tracking-tight">Tools I use</h3>
+          <dl className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {STACK.map((g) => (
+              <div key={g.group}>
+                <dt className="eyebrow">{g.group}</dt>
+                <dd className="mt-3">
+                  <ul className="flex flex-wrap gap-1.5">
+                    {g.items.map((item) => (
+                      <li key={item} className="chip">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
             ))}
-          </motion.div>
+          </dl>
         </div>
       </div>
     </section>

@@ -1,93 +1,63 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Github, Linkedin, Mail } from "lucide-react";
-import { ContactForm } from "@/components/forms/ContactForm";
-import { CopyEmail } from "@/components/ui/CopyEmail";
-import { SITE } from "@/data/site";
-import { EASE } from "@/lib/motion";
+import { Mail } from "lucide-react";
+import { CopyEmail } from "@/components/CopyEmail";
+import { EnquiryForm } from "@/components/EnquiryForm";
+import { ExternalLink, GitHubIcon, LinkedInIcon, SectionHead } from "@/components/ui";
+import { ROLE_MAILTO, SITE } from "@/data/site";
 
 export function Contact() {
   return (
-    <section id="contact" className="scroll-mt-24 py-24 sm:py-32">
-      <div className="mx-auto max-w-content px-5 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.7, ease: EASE }}
-          className="relative overflow-hidden rounded-4xl border border-surface-border bg-white/[0.02] px-6 py-14 sm:px-12 sm:py-16"
-        >
-          {/* glow accents */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute left-1/4 top-0 h-64 w-[60%] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(124,92,255,0.2),transparent_65%)] blur-3xl"
-          />
+    <section aria-labelledby="contact-title" id="contact" className="py-16 sm:py-24">
+      <div className="page-x">
+        <SectionHead id="contact-title" index="05" label="Contact" title="Two ways in.">
+          <p>Hiring for a role, or have a project in mind. Either way, it comes straight to my inbox.</p>
+        </SectionHead>
 
-          <div className="relative grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-            {/* Left — pitch */}
-            <div className="flex flex-col items-start gap-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-surface-border bg-white/[0.03] px-4 py-1.5 font-mono text-xs uppercase tracking-[0.25em] text-accent-violet">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent-cyan" />
-                Contact
-              </span>
-
-              <h2 className="font-display text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
-                Have a project{" "}
-                <span className="bg-accent-gradient bg-clip-text text-transparent">
-                  in mind?
-                </span>
-              </h2>
-
-              <p className="max-w-md text-base leading-relaxed text-ink-muted">
-                Whether you need a business website, a web application, or an
-                AI-powered product — let&apos;s build it. Tell me a little about the
-                project and I&apos;ll reply personally.
-              </p>
-
-              <div className="flex flex-col gap-4">
-                <CopyEmail email={SITE.email} />
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href={`mailto:${SITE.email}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-surface-border bg-white/[0.03] px-4 py-2 text-sm text-ink transition-colors hover:border-accent-violet/60 hover:bg-white/[0.06]"
-                  >
-                    <Mail className="h-4 w-4" /> Email Me
-                  </a>
-                  <a
-                    href={SITE.github}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="inline-flex items-center gap-2 rounded-full border border-surface-border bg-white/[0.03] px-4 py-2 text-sm text-ink transition-colors hover:border-accent-violet/60 hover:bg-white/[0.06]"
-                  >
-                    <Github className="h-4 w-4" /> GitHub
-                  </a>
-                  {SITE.linkedin && (
-                    <a
-                      href={SITE.linkedin}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex items-center gap-2 rounded-full border border-surface-border bg-white/[0.03] px-4 py-2 text-sm text-ink transition-colors hover:border-accent-violet/60 hover:bg-white/[0.06]"
-                    >
-                      <Linkedin className="h-4 w-4" /> LinkedIn
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <p className="mt-2 text-sm leading-relaxed text-ink-faint">
-                Open to engineering roles, freelance builds, and long-term
-                collaborations — US, UK, Canada, UAE, Australia, Europe and
-                worldwide, fully remote.
-              </p>
+        <div className="mt-12 grid gap-6 lg:grid-cols-12">
+          <div id="hire" className="rounded-lg border border-line bg-surface p-6 sm:p-8 lg:col-span-5">
+            <p className="eyebrow text-accent-ink">For employers</p>
+            <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight">Hiring for a full-time role</h3>
+            <p className="mt-3 leading-relaxed text-ink-2">
+              I&apos;m looking for a full-stack, backend or applied-AI engineering role. Email me about the role, or find
+              me on LinkedIn.
+            </p>
+            <p className="mt-5 select-all break-all font-mono text-[0.95rem]">{SITE.email}</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <a href={ROLE_MAILTO} className="btn-primary">
+                <Mail aria-hidden className="h-4 w-4" /> Email me
+              </a>
+              <CopyEmail email={SITE.email} />
             </div>
-
-            {/* Right — enquiry form */}
-            <div className="rounded-3xl border border-surface-border bg-base-900/40 p-6 sm:p-8">
-              <ContactForm />
-            </div>
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-5 text-sm">
+              <li>
+                <ExternalLink href={SITE.linkedin}>
+                  <LinkedInIcon /> LinkedIn
+                </ExternalLink>
+              </li>
+              <li>
+                <ExternalLink href={SITE.github}>
+                  <GitHubIcon /> GitHub
+                </ExternalLink>
+              </li>
+              {SITE.resumeUrl && (
+                <li>
+                  <a className="link" href={SITE.resumeUrl} download>
+                    Résumé (PDF)
+                  </a>
+                </li>
+              )}
+            </ul>
           </div>
-        </motion.div>
+
+          <div id="start" className="rounded-lg border border-line bg-surface p-6 sm:p-8 lg:col-span-7">
+            <p className="eyebrow text-accent-ink">For clients</p>
+            <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight">Start a project</h3>
+            <p className="mt-3 mb-6 leading-relaxed text-ink-2">
+              Tell me what you need. I&apos;ll reply by email, and we&apos;ll scope it together before anything is
+              agreed.
+            </p>
+            <EnquiryForm />
+          </div>
+        </div>
       </div>
     </section>
   );
