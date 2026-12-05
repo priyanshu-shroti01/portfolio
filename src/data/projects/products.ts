@@ -99,7 +99,6 @@ export const PRODUCTS: Project[] = [
       { label: "shrotihost.in", href: "https://shrotihost.in" },
       { label: "Module store", href: "https://shrotihost.in/store" },
       { label: "llms.txt", href: "https://shrotihost.in/llms.txt" },
-      { label: "A product spec page", href: "https://shrotihost.in/specs/woocommerce-whatsapp/" },
       { label: "Founder page", href: "https://shrotihost.in/about/priyanshu-shroti" },
     ],
     code: "Code is private. Everything described here can be checked on the live site.",
